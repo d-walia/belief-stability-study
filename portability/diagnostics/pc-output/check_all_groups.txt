@@ -1,0 +1,90 @@
+checking 9 cells on 5 cores (roughly 30-90 minutes)...
+
+=== per-cell detail (obj = penalized objective, lower is better; grad = max|gradient|) ===
+
+openai one_shot
+        obj    grad evals  erho2 erho2_design    maxvc estimable
+A  826.8676 26.5163    48 0.4334       0.7665  11.5213         1
+B  631.5412  7.3743  3197 0.0014       0.0051 123.8725         0
+C  602.1563  0.0000  1742 0.0439       0.1418 426.0654         0
+R1 602.1553  0.0000   541 0.0440       0.1422 429.6752         0
+R2 627.1948 24.1436    36 0.1000       0.2879 138.1992         0
+
+openai one_shot_forced
+        obj     grad evals  erho2 erho2_design     maxvc estimable
+A  857.7051  19.9008    47 0.5143       0.8292   12.8791         1
+B  625.2986 400.5755  7343 0.0899       0.2616  637.0120         0
+C  666.3971   5.8929    43 0.4249       0.7280  388.3312         0
+R1 672.0478   1.9143    56 0.4881       0.7755 1167.0393         0
+R2 688.5501  33.2952    36 0.3348       0.6518   61.6747         0
+
+openai commit
+        obj    grad evals  erho2 erho2_design     maxvc estimable
+A  775.1500 57.6018    53 0.4075       0.7358   16.8362         1
+B  823.1377  0.0623  1770 0.7321       0.9154 2425.0947         0
+C  731.8068 19.3329   923 0.8378       0.9561  134.9039         0
+R1 571.6069  0.0000  1685 0.0715       0.2161 1097.5136         0
+R2 793.8511  5.4295  1916 0.7218       0.9079  117.3082         0
+
+gemini one_shot
+         obj     grad evals  erho2 erho2_design    maxvc estimable
+A  1063.0724  80.2952    43 0.4773       0.8121  11.0721         1
+B   843.2467 485.7317  3979 0.0978       0.3032 179.9160         0
+C   841.5744   0.0000  1155 0.0773       0.2418 264.9111         0
+R1  841.5736   0.0000  1548 0.0776       0.2425 264.7992         0
+R2  851.1289   6.8959   171 0.1637       0.4771 181.6964         0
+
+gemini one_shot_forced
+        obj    grad evals  erho2 erho2_design       maxvc estimable
+A  839.2521 27.6480    49 0.5051       0.8230     13.0672         1
+B  587.4183  0.6955  1987 0.1889       0.4882   7468.4936         0
+C  562.0637  1.8166   211 0.1541       0.3946  15009.6630         0
+R1 943.0255 33.5911    43 0.7385       0.9166     93.7039         0
+R2 734.4120  0.5784    47 0.8633       0.9583 172822.7356         0
+
+gemini commit
+        obj    grad evals  erho2 erho2_design    maxvc estimable
+A  906.0745 51.3431    37 0.5089       0.8380  10.0070         1
+B  632.8924  1.0411  2891 0.0899       0.3255 942.7420         0
+C  694.9832  3.1244    39 0.7836       0.9359 746.2667         0
+R1 660.4928  5.0734   109 0.5872       0.8474 141.4840         0
+R2 656.1545 14.3007    90 0.3510       0.6963  66.1273         0
+
+anthropic one_shot
+         obj     grad evals  erho2 erho2_design    maxvc estimable
+A  1155.3778   3.8675   109 0.6946       0.9208  22.9935         1
+B   982.6032   1.4242  2035 0.1623       0.4795 134.9627         0
+C   974.7082   0.0000   760 0.2013       0.4849 113.8823         0
+R1  974.7078   0.0000   896 0.2002       0.4831 114.7323         0
+R2  974.7081 559.5767  2999 0.1996       0.4823 115.2682         0
+
+anthropic one_shot_forced
+         obj    grad evals  erho2 erho2_design    maxvc estimable
+A  1064.4078 12.4988    66 0.6523       0.9074  16.5071         1
+B   859.3682  1.1770  2500 0.1357       0.3649 233.2813         0
+C   925.9270 24.8197    59 0.8209       0.9473 185.6210         0
+R1  858.8869  0.0000   946 0.1183       0.3299 225.8963         0
+R2  949.4613  5.3833    52 0.6238       0.8594 858.2782         0
+
+anthropic commit
+         obj    grad evals  erho2 erho2_design    maxvc estimable
+A  1085.2124 35.3843    48 0.6054       0.8833  14.4545         1
+B   976.5119  7.2700  2757 0.1025       0.3627 125.4275         0
+C   975.4699 10.3729    97 0.2540       0.6266  90.2900         0
+R1  928.3757  0.0000   760 0.1099       0.3095 206.7866         0
+R2  995.6162 21.3451    36 0.6418       0.8762  54.2621         0
+
+=== summary ===
+ai         arm               alpha linear |    study    study  study |     best     best   best agree | verdict
+                                          |    Erho2    maxvc    est |    Erho2    maxvc    est /runs |
+openai     one_shot          0.398  0.130 |    0.433    11.52   TRUE |    0.044   429.68  FALSE  2/5  | study fit stopped early (objective 224.71 above best); best fit NOT ESTIMABLE (component > 25)
+openai     one_shot_forced   0.607  0.461 |    0.514    12.88   TRUE |    0.090   637.01  FALSE  1/5  | study fit stopped early (objective 232.41 above best); best fit NOT ESTIMABLE (component > 25)
+openai     commit            0.581  0.430 |    0.408    16.84   TRUE |    0.072  1097.51  FALSE  1/5  | study fit stopped early (objective 203.54 above best); best fit NOT ESTIMABLE (component > 25)
+gemini     one_shot          0.259  0.412 |    0.477    11.07   TRUE |    0.078   264.80  FALSE  2/5  | study fit stopped early (objective 221.50 above best); best fit NOT ESTIMABLE (component > 25)
+gemini     one_shot_forced   0.607  0.488 |    0.505    13.07   TRUE |    0.154 15009.66  FALSE  1/5  | study fit stopped early (objective 277.19 above best); best fit NOT ESTIMABLE (component > 25)
+gemini     commit            0.617  0.521 |    0.509    10.01   TRUE |    0.090   942.74  FALSE  1/5  | study fit stopped early (objective 273.18 above best); best fit NOT ESTIMABLE (component > 25)
+anthropic  one_shot          0.168  0.406 |    0.695    22.99   TRUE |    0.200   114.73  FALSE  3/5  | study fit stopped early (objective 180.67 above best); best fit NOT ESTIMABLE (component > 25)
+anthropic  one_shot_forced   0.559  0.470 |    0.652    16.51   TRUE |    0.118   225.90  FALSE  1/5  | study fit stopped early (objective 205.52 above best); best fit NOT ESTIMABLE (component > 25)
+anthropic  commit            0.504  0.398 |    0.605    14.45   TRUE |    0.110   206.79  FALSE  1/5  | study fit stopped early (objective 156.84 above best); best fit NOT ESTIMABLE (component > 25)
+
+CHECK-ALL-DONE

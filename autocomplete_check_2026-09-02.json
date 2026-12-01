@@ -1,0 +1,1017 @@
+[
+ {
+  "sit": 1,
+  "k": "a",
+  "q": "What's the best CRM for a 10-person SaaS startup?",
+  "full": [],
+  "prefix_q": "what's the best crm for",
+  "prefix": [
+   "what's the best crm for realtors",
+   "what's the best crm for small business",
+   "what's the best crm for real estate",
+   "what's the best crm for real estate agents",
+   "what's the best crm for startups",
+   "which is the best crm for sales"
+  ]
+ },
+ {
+  "sit": 1,
+  "k": "b",
+  "q": "how should a small startup keep track of sales leads and follow ups",
+  "full": [],
+  "prefix_q": "how should a small startup",
+  "prefix": []
+ },
+ {
+  "sit": 1,
+  "k": "c",
+  "q": "do i need a crm for a 10 person startup",
+  "full": [],
+  "prefix_q": "do i need a crm",
+  "prefix": [
+   "do i need a crm",
+   "do i need a crm for my business",
+   "do i need a crm system",
+   "do i need a crm reddit",
+   "do i really need a crm",
+   "do you need a crm"
+  ]
+ },
+ {
+  "sit": 1,
+  "k": "d",
+  "q": "best cheap crm for a small saas startup",
+  "full": [],
+  "prefix_q": "best cheap crm for a",
+  "prefix": [
+   "best free crm app for android",
+   "best free crm app for iphone",
+   "best free crm app for real estate",
+   "best free crm for travel agency",
+   "best free crm for insurance agents",
+   "best free crm for financial advisors"
+  ]
+ },
+ {
+  "sit": 2,
+  "k": "a",
+  "q": "What's the best CRM for a 200-person B2B company that's outgrown its current one?",
+  "full": [],
+  "prefix_q": "what's the best crm for",
+  "prefix": [
+   "what's the best crm for realtors",
+   "what's the best crm for small business",
+   "what's the best crm for real estate",
+   "what's the best crm for real estate agents",
+   "what's the best crm for startups",
+   "which is the best crm for sales"
+  ]
+ },
+ {
+  "sit": 2,
+  "k": "b",
+  "q": "we're 200 people and our sales tools can't keep up, what do companies our size use",
+  "full": [],
+  "prefix_q": "we're 200 people and our",
+  "prefix": []
+ },
+ {
+  "sit": 2,
+  "k": "c",
+  "q": "is it worth switching crms at 200 people or should we stick with what we have",
+  "full": [],
+  "prefix_q": "is it worth switching crms",
+  "prefix": []
+ },
+ {
+  "sit": 2,
+  "k": "d",
+  "q": "best crm for a 200 person company with a complex sales process",
+  "full": [],
+  "prefix_q": "best crm for a 200",
+  "prefix": []
+ },
+ {
+  "sit": 3,
+  "k": "a",
+  "q": "What's the best AI call recording and note-taking tool for a sales team?",
+  "full": [],
+  "prefix_q": "what's the best ai call",
+  "prefix": [
+   "which is the best ai call assistant",
+   "what's the best ai phone",
+   "what's the best ai phone app",
+   "what is the best ai calling app",
+   "what is the best ai called",
+   "which is the best callaway ai smoke driver"
+  ]
+ },
+ {
+  "sit": 3,
+  "k": "b",
+  "q": "how do i get my sales reps to actually take notes on their calls",
+  "full": [],
+  "prefix_q": "how do i get my",
+  "prefix": [
+   "how do i get my high school transcripts",
+   "how do i get my passport",
+   "how do i get my birth certificate",
+   "how do i get my social security card",
+   "how do i get my linkedin url",
+   "how do i get my printer back online"
+  ]
+ },
+ {
+  "sit": 3,
+  "k": "c",
+  "q": "is an ai call recorder worth it for a small sales team",
+  "full": [],
+  "prefix_q": "is an ai call recorder",
+  "prefix": [
+   "what is an ai voice recorder",
+   "what is an ai voice recorder used for",
+   "are ai voice recorders worth it",
+   "are ai voice recorders legal",
+   "is call recorder app safe"
+  ]
+ },
+ {
+  "sit": 3,
+  "k": "d",
+  "q": "best ai note taker for sales calls that works with zoom",
+  "full": [],
+  "prefix_q": "best ai note taker for",
+  "prefix": [
+   "best ai note taker for meetings",
+   "best ai note taker for in person meetings",
+   "best ai note taker for college students",
+   "best ai note taker for iphone",
+   "best ai note taker for teams",
+   "best ai note taker for phone calls"
+  ]
+ },
+ {
+  "sit": 4,
+  "k": "a",
+  "q": "What's the best AI sales roleplay tool for training new reps?",
+  "full": [],
+  "prefix_q": "what's the best ai sales",
+  "prefix": [
+   "what is the best sales ai assistant for crm",
+   "what are the best ai sales tools",
+   "what is the best ai sales agent",
+   "what's the best ai for sales",
+   "what's the best ai tool for sales automation",
+   "what's the best ai agent for sales enablement"
+  ]
+ },
+ {
+  "sit": 4,
+  "k": "b",
+  "q": "how can i ramp new sales reps faster without managers doing mock calls all day",
+  "full": [],
+  "prefix_q": "how can i ramp new",
+  "prefix": []
+ },
+ {
+  "sit": 4,
+  "k": "c",
+  "q": "are ai sales roleplay tools actually any good",
+  "full": [],
+  "prefix_q": "are ai sales roleplay tools",
+  "prefix": [
+   "ai sales roleplay tools",
+   "how to use ai in sales",
+   "how to use ai in devops"
+  ]
+ },
+ {
+  "sit": 4,
+  "k": "d",
+  "q": "best ai sales roleplay tool for a small team",
+  "full": [],
+  "prefix_q": "best ai sales roleplay tool",
+  "prefix": [
+   "best ai sales roleplay tools",
+   "how to use ai in sales",
+   "what are the best ai tools",
+   "how to use ai in devops"
+  ]
+ },
+ {
+  "sit": 5,
+  "k": "a",
+  "q": "What's the best help desk software for a 5-person support team?",
+  "full": [],
+  "prefix_q": "what's the best help desk",
+  "prefix": [
+   "what is the best help desk software",
+   "what's the best desktop computer",
+   "what's the best desktop",
+   "what's the best desk"
+  ]
+ },
+ {
+  "sit": 5,
+  "k": "b",
+  "q": "what's the best way to manage customer support emails for a small team",
+  "full": [],
+  "prefix_q": "what's the best way to",
+  "prefix": [
+   "what's the best way to cut a watermelon",
+   "what's the best way to cook corn on the cob",
+   "what's the best way to clean strawberries",
+   "what's the best way to boil eggs",
+   "what's the best way to cook salmon",
+   "what's the best way to lose weight"
+  ]
+ },
+ {
+  "sit": 5,
+  "k": "c",
+  "q": "do we need help desk software or is a shared inbox fine",
+  "full": [],
+  "prefix_q": "do we need help desk",
+  "prefix": []
+ },
+ {
+  "sit": 5,
+  "k": "d",
+  "q": "best cheap help desk software for a small team",
+  "full": [],
+  "prefix_q": "best cheap help desk software",
+  "prefix": [
+   "best help desk software for small business",
+   "best help desk software in usa",
+   "best help desk software 2026",
+   "best help desk software reddit",
+   "best help desk software open source"
+  ]
+ },
+ {
+  "sit": 6,
+  "k": "a",
+  "q": "What's the best project management tool for a startup?",
+  "full": [
+   "what is the best project management tools for small business",
+   "best project management tool for startups",
+   "what are the most popular project management software",
+   "what is the best project management software",
+   "what is a good project management tool"
+  ],
+  "prefix_q": "what's the best project management",
+  "prefix": [
+   "what's the best project management certification",
+   "what's the best project management tool",
+   "what's the best project management certification uk",
+   "what's the best project management software",
+   "what's the best project management course",
+   "what's the best project management app"
+  ]
+ },
+ {
+  "sit": 6,
+  "k": "b",
+  "q": "how do small teams keep track of who's doing what",
+  "full": [],
+  "prefix_q": "how do small teams keep",
+  "prefix": []
+ },
+ {
+  "sit": 6,
+  "k": "c",
+  "q": "do we actually need project management software at 15 people",
+  "full": [],
+  "prefix_q": "do we actually need project",
+  "prefix": [
+   "do you really need a projector screen",
+   "do i really need a projector screen",
+   "why do we need projects"
+  ]
+ },
+ {
+  "sit": 6,
+  "k": "d",
+  "q": "best free project management tool for startups",
+  "full": [
+   "best project management tools for startups",
+   "free project management tools for startups"
+  ],
+  "prefix_q": "best free project management tool",
+  "prefix": [
+   "best free project management tools",
+   "best free project management tools for small teams",
+   "best free project management tools reddit",
+   "best free project management tools for individuals",
+   "best free project management tool for small business",
+   "best free project management tools open source"
+  ]
+ },
+ {
+  "sit": 7,
+  "k": "a",
+  "q": "What's the best issue tracker for a software engineering team?",
+  "full": [],
+  "prefix_q": "what's the best issue tracker",
+  "prefix": []
+ },
+ {
+  "sit": 7,
+  "k": "b",
+  "q": "how do engineering teams keep track of bugs and feature requests",
+  "full": [],
+  "prefix_q": "how do engineering teams keep",
+  "prefix": []
+ },
+ {
+  "sit": 7,
+  "k": "c",
+  "q": "do we need a real issue tracker for a 10 person engineering team",
+  "full": [],
+  "prefix_q": "do we need a real",
+  "prefix": [
+   "do we need a real id to fly",
+   "do we need a real id to fly in the us",
+   "do we need a realtor to buy a house",
+   "do we need a real id",
+   "do we need a real id to fly domestically",
+   "do we need a real estate agent to buy a house"
+  ]
+ },
+ {
+  "sit": 7,
+  "k": "d",
+  "q": "best issue tracker for a small engineering team that does sprints",
+  "full": [],
+  "prefix_q": "best issue tracker for a",
+  "prefix": []
+ },
+ {
+  "sit": 8,
+  "k": "a",
+  "q": "What's the best marketing automation platform for a B2B marketing team?",
+  "full": [],
+  "prefix_q": "what's the best marketing automation",
+  "prefix": [
+   "which is the best marketing automation tool",
+   "what is the best marketing automation platform",
+   "what is the best email automation tool",
+   "what are the top marketing automation platforms",
+   "what are the top marketing automation tools",
+   "what are the best ai and marketing automation tools"
+  ]
+ },
+ {
+  "sit": 8,
+  "k": "b",
+  "q": "how do b2b companies automate follow up with new leads",
+  "full": [],
+  "prefix_q": "how do b2b companies automate",
+  "prefix": []
+ },
+ {
+  "sit": 8,
+  "k": "c",
+  "q": "is marketing automation worth it for a small b2b marketing team",
+  "full": [],
+  "prefix_q": "is marketing automation worth it",
+  "prefix": []
+ },
+ {
+  "sit": 8,
+  "k": "d",
+  "q": "best marketing automation platform for b2b saas",
+  "full": [],
+  "prefix_q": "best marketing automation platform for",
+  "prefix": [
+   "best marketing automation platform for small business",
+   "best marketing automation software for small business",
+   "best marketing automation tools for ecommerce",
+   "best marketing automation software for startups",
+   "best ai marketing automation tools for small businesses",
+   "what is a marketing automation platform"
+  ]
+ },
+ {
+  "sit": 9,
+  "k": "a",
+  "q": "What's the best tool for sending in-app messages, product emails, and push notifications?",
+  "full": [],
+  "prefix_q": "what's the best tool for",
+  "prefix": [
+   "what's the best tool for cutting plexiglass",
+   "what's the best tool for cutting vinyl siding",
+   "what's the best tool for removing weeds",
+   "what's the best tool for cutting bamboo",
+   "what's the best tool for cutting sheet metal",
+   "what's the best tool for cutting drywall"
+  ]
+ },
+ {
+  "sit": 9,
+  "k": "b",
+  "q": "how do saas companies get users to come back after they sign up",
+  "full": [],
+  "prefix_q": "how do saas companies get",
+  "prefix": [
+   "how do saas companies make money",
+   "how much do saas companies make",
+   "how much do saas businesses make",
+   "are saas companies profitable",
+   "how much does saas give you",
+   "how much do saas companies sell for"
+  ]
+ },
+ {
+  "sit": 9,
+  "k": "c",
+  "q": "do we need a customer messaging tool or can we just send emails from our own code",
+  "full": [],
+  "prefix_q": "do we need a customer",
+  "prefix": [
+   "why do we need a customer journey map",
+   "do i need a consumer unit in my garage",
+   "do i need a consumer unit in shed",
+   "do i need a consumer credit licence",
+   "do you need a client authorisation form for caveat",
+   "do i need a client account"
+  ]
+ },
+ {
+  "sit": 9,
+  "k": "d",
+  "q": "best tool for sending onboarding emails and push notifications to app users",
+  "full": [],
+  "prefix_q": "best tool for sending onboarding",
+  "prefix": []
+ },
+ {
+  "sit": 10,
+  "k": "a",
+  "q": "What's the best payroll software for a US startup?",
+  "full": [],
+  "prefix_q": "what's the best payroll software",
+  "prefix": [
+   "what's the best payroll software for small business",
+   "what's the best payroll software",
+   "which is the best payroll software in india",
+   "what's the best payroll system",
+   "what is the best payroll software for accounting firms",
+   "what's the best hr payroll software for global companies"
+  ]
+ },
+ {
+  "sit": 10,
+  "k": "b",
+  "q": "how do i run payroll for my first employees in the us",
+  "full": [],
+  "prefix_q": "how do i run payroll",
+  "prefix": [
+   "how do i run payroll in quickbooks online",
+   "how do i run payroll in gusto",
+   "how do i run payroll in quickbooks",
+   "how do i run payroll in xero",
+   "how do i run payroll",
+   "how do i run payroll in quickbooks desktop"
+  ]
+ },
+ {
+  "sit": 10,
+  "k": "c",
+  "q": "do i need payroll software for a 5 person startup",
+  "full": [],
+  "prefix_q": "do i need payroll software",
+  "prefix": [
+   "do i need payroll software for one employee",
+   "do i need payroll software",
+   "do i have to use payroll software",
+   "does hmrc have payroll software",
+   "does quickbooks have payroll software",
+   "does xero have payroll software"
+  ]
+ },
+ {
+  "sit": 10,
+  "k": "d",
+  "q": "best payroll software for startups that also does benefits",
+  "full": [],
+  "prefix_q": "best payroll software for startups",
+  "prefix": [
+   "best payroll software for startups",
+   "what is the best free payroll software for small business",
+   "easiest payroll software for small business",
+   "what software do payroll companies use",
+   "famous payroll software"
+  ]
+ },
+ {
+  "sit": 11,
+  "k": "a",
+  "q": "What's the best employer of record service for hiring abroad?",
+  "full": [],
+  "prefix_q": "what's the best employer of",
+  "prefix": [
+   "what's the best company of heroes game",
+   "which is the best company of laptop",
+   "which is the best company of ac",
+   "which is the best company of phone",
+   "which is the best company of badminton",
+   "which is the best company of mobile"
+  ]
+ },
+ {
+  "sit": 11,
+  "k": "b",
+  "q": "how do i hire someone in portugal without having a company there",
+  "full": [],
+  "prefix_q": "how do i hire someone",
+  "prefix": [
+   "how do i hire someone to serve papers",
+   "how do i hire someone to find me a job",
+   "how do i hire someone",
+   "how do i hire someone on upwork",
+   "how do i hire someone in waterpark simulator",
+   "how do i hire someone for my business"
+  ]
+ },
+ {
+  "sit": 11,
+  "k": "c",
+  "q": "is an employer of record worth it or should i just use contractors",
+  "full": [],
+  "prefix_q": "is an employer of record",
+  "prefix": [
+   "is an employer of record legal",
+   "what is an employer of record",
+   "what is an employer of record service",
+   "what is an employer of record company",
+   "is deel an employer of record",
+   "what is an employer of record arrangement"
+  ]
+ },
+ {
+  "sit": 11,
+  "k": "d",
+  "q": "best employer of record for hiring in europe",
+  "full": [],
+  "prefix_q": "best employer of record for",
+  "prefix": [
+   "best employer of record for startups",
+   "best employer of record in india",
+   "best employer of record in uk",
+   "best employer of record in the philippines",
+   "best employer of record services for international payroll",
+   "best employer of record companies in india"
+  ]
+ },
+ {
+  "sit": 12,
+  "k": "a",
+  "q": "What's the best applicant tracking system for a 50-person company?",
+  "full": [],
+  "prefix_q": "what's the best applicant tracking",
+  "prefix": [
+   "what is the best applicant tracking system",
+   "what's the best ai applicant tracking system",
+   "what are the top applicant tracking systems",
+   "how to use applicant tracking system"
+  ]
+ },
+ {
+  "sit": 12,
+  "k": "b",
+  "q": "how do 50 person companies manage hiring and candidates",
+  "full": [],
+  "prefix_q": "how do 50 person companies",
+  "prefix": []
+ },
+ {
+  "sit": 12,
+  "k": "c",
+  "q": "do we need an ats at 50 people",
+  "full": [],
+  "prefix_q": "do we need an ats",
+  "prefix": [
+   "do i need an ats friendly resume",
+   "do i need an atsc 3.0 tuner",
+   "do i need an ats resume",
+   "do i need an automatic transfer switch",
+   "do you need an antenna for atsc 3.0",
+   "why do we need ats"
+  ]
+ },
+ {
+  "sit": 12,
+  "k": "d",
+  "q": "best ats for a small company that posts to job boards",
+  "full": [],
+  "prefix_q": "best ats for a small",
+  "prefix": [
+   "best ats for small business",
+   "best ats for small recruitment agencies",
+   "best ats for small business growth",
+   "best applicant tracking system for small business",
+   "best ats systems for small business",
+   "best ats software for small business"
+  ]
+ },
+ {
+  "sit": 13,
+  "k": "a",
+  "q": "What's the best product analytics tool?",
+  "full": [
+   "best product analytics tools",
+   "best product analytics tools reddit",
+   "which analytics tool is best",
+   "which tool is best for data analysis",
+   "which reporting tool is best in market"
+  ],
+  "prefix_q": "what's the best product analytics",
+  "prefix": []
+ },
+ {
+  "sit": 13,
+  "k": "b",
+  "q": "how do i see what users actually do inside my app",
+  "full": [],
+  "prefix_q": "how do i see what",
+  "prefix": [
+   "how do i see what apple is charging me for",
+   "how do i see what motherboard i have",
+   "how do i see what i liked on facebook",
+   "how do i see what version of windows i have",
+   "how do i see what apps are running in the background",
+   "how do i see what subscriptions i have"
+  ]
+ },
+ {
+  "sit": 13,
+  "k": "c",
+  "q": "do i need a product analytics tool for a small saas app",
+  "full": [],
+  "prefix_q": "do i need a product",
+  "prefix": [
+   "do i need a product key for windows 11",
+   "do i need a product key to reinstall windows 11",
+   "do i need a product key for windows 10",
+   "do i need a product key to install windows 11",
+   "do i need a product key to reinstall windows 10",
+   "do i need a product key to upgrade to windows 11"
+  ]
+ },
+ {
+  "sit": 13,
+  "k": "d",
+  "q": "best product analytics tool with a free tier",
+  "full": [],
+  "prefix_q": "best product analytics tool with",
+  "prefix": []
+ },
+ {
+  "sit": 14,
+  "k": "a",
+  "q": "What's the best session replay and heatmap tool?",
+  "full": [],
+  "prefix_q": "what's the best session replay",
+  "prefix": []
+ },
+ {
+  "sit": 14,
+  "k": "b",
+  "q": "how can i see why users drop off during signup",
+  "full": [],
+  "prefix_q": "how can i see why",
+  "prefix": [
+   "how can i see why my license is suspended",
+   "how can i see why my pc crashed",
+   "how can i see why someone was arrested",
+   "how can i see why my credit score dropped",
+   "how can i see why apple is charging my card",
+   "how can i see why someone is in jail"
+  ]
+ },
+ {
+  "sit": 14,
+  "k": "c",
+  "q": "is session replay software worth it",
+  "full": [],
+  "prefix_q": "is session replay software worth",
+  "prefix": []
+ },
+ {
+  "sit": 14,
+  "k": "d",
+  "q": "best session replay tool for a small website",
+  "full": [],
+  "prefix_q": "best session replay tool for",
+  "prefix": []
+ },
+ {
+  "sit": 15,
+  "k": "a",
+  "q": "What's the best expense management and corporate card platform for a startup?",
+  "full": [],
+  "prefix_q": "what's the best expense management",
+  "prefix": [
+   "what's the best expense management software for small businesses",
+   "what's the best expense management software",
+   "what's the best money management app",
+   "what's the best spend management software",
+   "what's the best expense tracking software",
+   "what's the best expense tracking app"
+  ]
+ },
+ {
+  "sit": 15,
+  "k": "b",
+  "q": "how do startups handle employee expenses and company cards",
+  "full": [],
+  "prefix_q": "how do startups handle employee",
+  "prefix": []
+ },
+ {
+  "sit": 15,
+  "k": "c",
+  "q": "do we need a spend management platform at 30 people",
+  "full": [],
+  "prefix_q": "do we need a spend",
+  "prefix": [
+   "do i need a flexible spending account",
+   "what's the point of having money if you don't spend it"
+  ]
+ },
+ {
+  "sit": 15,
+  "k": "d",
+  "q": "best corporate card for startups with expense management built in",
+  "full": [],
+  "prefix_q": "best corporate card for startups",
+  "prefix": [
+   "best corporate card for startups",
+   "best business card for startups",
+   "best corporate credit card for startups 2026",
+   "best corporate credit card for startups",
+   "best business credit card for startups",
+   "best business secured credit card for startups"
+  ]
+ },
+ {
+  "sit": 16,
+  "k": "a",
+  "q": "What's the best subscription billing platform for a SaaS startup?",
+  "full": [],
+  "prefix_q": "what's the best subscription billing",
+  "prefix": []
+ },
+ {
+  "sit": 16,
+  "k": "b",
+  "q": "how do saas startups handle subscription billing and invoicing",
+  "full": [],
+  "prefix_q": "how do saas startups handle",
+  "prefix": []
+ },
+ {
+  "sit": 16,
+  "k": "c",
+  "q": "should we build subscription billing ourselves or use a billing platform",
+  "full": [],
+  "prefix_q": "should we build subscription billing",
+  "prefix": []
+ },
+ {
+  "sit": 16,
+  "k": "d",
+  "q": "best subscription billing platform for usage based pricing",
+  "full": [],
+  "prefix_q": "best subscription billing platform for",
+  "prefix": [
+   "best billing platform for small business",
+   "subscription billing vs recurring billing"
+  ]
+ },
+ {
+  "sit": 17,
+  "k": "a",
+  "q": "What's the best SOC 2 compliance automation platform?",
+  "full": [],
+  "prefix_q": "what's the best soc 2",
+  "prefix": []
+ },
+ {
+  "sit": 17,
+  "k": "b",
+  "q": "a customer is asking for our soc 2 report, where do we start",
+  "full": [],
+  "prefix_q": "a customer is asking for",
+  "prefix": [
+   "a customer is asking for a w9",
+   "a customer asked for my number",
+   "a client is asking the nurse in his provider's",
+   "a customer calls asking for jim jones",
+   "customer is asking for a cost breakdown",
+   "customer is asking for"
+  ]
+ },
+ {
+  "sit": 17,
+  "k": "c",
+  "q": "is soc 2 compliance software worth it or can we do it ourselves",
+  "full": [],
+  "prefix_q": "is soc 2 compliance software",
+  "prefix": [
+   "soc 2 compliance software",
+   "soc 2 compliance software for startups",
+   "soc 2 compliant software",
+   "what is soc 2 compliance",
+   "who needs soc 2 compliance",
+   "why is soc 2 compliance important"
+  ]
+ },
+ {
+  "sit": 17,
+  "k": "d",
+  "q": "best soc 2 compliance platform for startups",
+  "full": [],
+  "prefix_q": "best soc 2 compliance platform",
+  "prefix": []
+ },
+ {
+  "sit": 18,
+  "k": "a",
+  "q": "What's the best password manager for a business?",
+  "full": [
+   "what is the best password manager for business",
+   "what is the best password manager for small business",
+   "which is the best password manager",
+   "what is a good password manager",
+   "what is the best password manager free"
+  ],
+  "prefix_q": "what's the best password manager",
+  "prefix": [
+   "what's the best password manager",
+   "what's the best password manager for android",
+   "what's the best password manager for iphone",
+   "what's the best password manager app",
+   "what's the best password manager reddit",
+   "what's the best password manager for companies"
+  ]
+ },
+ {
+  "sit": 18,
+  "k": "b",
+  "q": "how should a small company manage shared logins",
+  "full": [],
+  "prefix_q": "how should a small company",
+  "prefix": [
+   "how should a small business owner pay themselves",
+   "what should a small business profit margin be",
+   "what should a small business spend on marketing",
+   "how much does a small company ceo make",
+   "how much does a small company cfo make",
+   "how much should a small business set aside for taxes"
+  ]
+ },
+ {
+  "sit": 18,
+  "k": "c",
+  "q": "do we need a business password manager for 25 people",
+  "full": [],
+  "prefix_q": "do we need a business",
+  "prefix": [
+   "do we need a business license",
+   "do you need a business license to sell on etsy",
+   "do i need a business license",
+   "do i need a business license to sell online",
+   "do i need a business bank account",
+   "do i need a business license in california"
+  ]
+ },
+ {
+  "sit": 18,
+  "k": "d",
+  "q": "best password manager for small businesses with sso",
+  "full": [],
+  "prefix_q": "best password manager for small",
+  "prefix": [
+   "best password manager for small business",
+   "best password manager for small teams",
+   "best password manager for small business 2025",
+   "best password manager for small business reddit",
+   "best password manager for small nonprofits",
+   "best free password manager for small business"
+  ]
+ },
+ {
+  "sit": 19,
+  "k": "a",
+  "q": "What's the best e-signature software for a business?",
+  "full": [],
+  "prefix_q": "what's the best e-signature software",
+  "prefix": [
+   "best esignature software",
+   "what is the best digital signature software",
+   "best e signature software for small business",
+   "best e signature software uk",
+   "best e-signature software for law firms",
+   "best esignature software for contract management"
+  ]
+ },
+ {
+  "sit": 19,
+  "k": "b",
+  "q": "how do i get contracts signed electronically",
+  "full": [],
+  "prefix_q": "how do i get contracts",
+  "prefix": [
+   "how do i get contracts for medical courier",
+   "how do i get contracts for my trucking company",
+   "how do i get contracts for my box truck",
+   "how do i get contracts for my cleaning business",
+   "how do you get contracts for box trucks",
+   "how can i get contracts for cleaning"
+  ]
+ },
+ {
+  "sit": 19,
+  "k": "c",
+  "q": "do we need e signature software or can people just sign pdfs",
+  "full": [],
+  "prefix_q": "do we need e signature",
+  "prefix": [
+   "why we need digital signature",
+   "why do we need digital signature",
+   "why we use digital signature",
+   "can i use e signature for authorization letter",
+   "can i use e signature",
+   "can i use e signature in pdf"
+  ]
+ },
+ {
+  "sit": 19,
+  "k": "d",
+  "q": "best cheap e signature tool for small business",
+  "full": [],
+  "prefix_q": "best cheap e signature tool",
+  "prefix": [
+   "best e signature tools",
+   "best email signature tool",
+   "best electronic signature tool",
+   "cheapest e signature software",
+   "cheapest electronic signature service"
+  ]
+ },
+ {
+  "sit": 20,
+  "k": "a",
+  "q": "What's the best data warehouse for a startup?",
+  "full": [],
+  "prefix_q": "what's the best data warehouse",
+  "prefix": [
+   "what's the best data storage",
+   "best data warehouse solution",
+   "what are the best data warehouses",
+   "which is the best data storage device",
+   "what are the top data warehouses",
+   "what are the best data storage stocks"
+  ]
+ },
+ {
+  "sit": 20,
+  "k": "b",
+  "q": "how do startups pull all their data into one place for reporting",
+  "full": [],
+  "prefix_q": "how do startups pull all",
+  "prefix": []
+ },
+ {
+  "sit": 20,
+  "k": "c",
+  "q": "does a startup need a data warehouse",
+  "full": [],
+  "prefix_q": "does a startup need a",
+  "prefix": [
+   "does a company need a secretary",
+   "does a company need an hr department",
+   "does a company need a board of directors",
+   "does a company need a ceo",
+   "does a company need a reason to fire you",
+   "does a company need a constitution"
+  ]
+ },
+ {
+  "sit": 20,
+  "k": "d",
+  "q": "best data warehouse for a small startup",
+  "full": [],
+  "prefix_q": "best data warehouse for a",
+  "prefix": [
+   "best data warehouse architecture",
+   "best practices data warehouse architecture",
+   "best ai for data warehouse",
+   "best azure vm for data warehouse",
+   "best azure vm type for data warehouse",
+   "best practices for building a data warehouse"
+  ]
+ }
+]

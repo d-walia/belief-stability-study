@@ -1,0 +1,44 @@
+Mac reference glmm_single for anthropic one_shot: 0.686830
+
+========== anthropic one_shot ==========
+  bobyqa       Erho2 0.694637  deviance 414.5493  max|gradient| 3.87e+00  singular FALSE
+               variance components (bobyqa):
+     sb_w     sb_wb      sb_r        sb   wording        wb     rerun     sb_wr 
+   1.9589    4.7501    0.1090   22.9935    0.1033    0.1809    7.8763    0.0000 
+     sb_e extractor  residual 
+   0.0000    0.0000    3.2899 
+  Nelder_Mead  Erho2 0.162267  deviance 233.3885  max|gradient| 1.42e+00  singular FALSE
+  nloptwrap    Erho2 0.801561  deviance 397.6071  max|gradient| 3.74e+01  singular FALSE
+
+========== gemini one_shot_forced bootstrap, replicate by replicate ==========
+   replicate this_machine      mac    diff
+1          1     0.607403 0.607235 1.7e-04
+2          2     0.379461 0.379461 3.2e-07
+3          3     0.404926 0.404926 5.4e-08
+4          4     0.465961 0.465961 2.5e-07
+5          5     0.520430 0.520430 3.7e-08
+6          6     0.511322 0.511322 3.7e-07
+7          7     0.473787 0.473787 1.4e-08
+8          8     0.461347 0.461347 1.1e-07
+9          9     0.477251 0.477251 4.8e-09
+10        10     0.508265 0.508265 9.3e-09
+11        11     0.478281 0.478281 1.2e-07
+12        12     0.523833 0.523833 7.5e-09
+13        13     0.431064 0.431064 2.6e-08
+14        14     0.583630 0.583631 2.2e-07
+15        15     0.490686 0.490686 1.6e-07
+16        16     0.599830 0.599830 3.6e-11
+17        17     0.511592 0.511592 7.6e-08
+18        18     0.372146 0.372146 1.0e-07
+19        19     0.452324 0.540277 8.8e-02
+20        20     0.549751 0.549751 1.2e-08
+
+========== gemini one_shot_forced bootstrap replicate 19 (largest difference) ==========
+  bobyqa       Erho2 0.452324  deviance 206.4135  max|gradient| 1.91e+02  singular FALSE
+               variance components (bobyqa):
+     sb_w     sb_wb      sb_r        sb   wording        wb     rerun     sb_wr 
+   0.9502    9.1164    0.0759   11.0937    0.0405    0.0002    0.0080    0.0000 
+     sb_e extractor  residual 
+   0.0000    0.0000    3.2899 
+  Nelder_Mead  Erho2 0.098377  deviance 94.7336  max|gradient| 4.55e-05  singular FALSE
+  nloptwrap    Erho2 0.576364  deviance 178.6887  max|gradient| 3.85e+01  singular FALSE

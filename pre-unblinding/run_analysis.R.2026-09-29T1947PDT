@@ -1,0 +1,221 @@
+#!/usr/bin/env Rscript
+# Orchestrates the registered analysis (STUDY.md 4.8) on data/analysis/dataset.jsonl + cells.jsonl.
+#
+#   Rscript analysis/run_analysis.R --smoke                # scrambled picks, tiny B/P, prints SMOKE tables
+#   Rscript analysis/run_analysis.R --unblind [--B 2000 --P 5000] [--dir data/analysis] [--out data/analysis/results]
+#
+# --smoke permutes each answer's picked column across its brand rows (per answer x extractor), so the
+# brand signal is destroyed and every number printed is meaningless by construction. --unblind is the
+# only way to run on the real labels; it writes JSON + a markdown summary under --out.
+suppressMessages({ library(jsonlite) })
+args <- commandArgs(trailingOnly = TRUE)
+opt <- function(flag, default) { i <- match(flag, args); if (is.na(i) || i == length(args)) default else args[i + 1] }
+SMOKE <- "--smoke" %in% args; UNBLIND <- "--unblind" %in% args
+if (!SMOKE && !UNBLIND) stop("pass --smoke or --unblind")
+B <- as.integer(opt("--B", if (SMOKE) 5 else 2000)); P <- as.integer(opt("--P", if (SMOKE) 5 else 5000))
+DIR <- opt("--dir", "data/analysis"); OUT <- opt("--out", if (SMOKE) "data/analysis/smoke" else "data/analysis/results")
+dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(), value = TRUE))), "reliability.R"))
+
+d <- stream_in(file(file.path(DIR, "dataset.jsonl")), verbose = FALSE)
+cells <- stream_in(file(file.path(DIR, "cells.jsonl")), verbose = FALSE)
+d$brand <- as.character(d$brand); cells$pick <- as.character(cells$pick)
+cat(sprintf("[%s] dataset %d rows, cells %d; AIs %s; arms %s\n", if (SMOKE) "SMOKE" else "UNBLIND", nrow(d), nrow(cells),
+            paste(unique(d$ai), collapse = ","), paste(unique(d$arm), collapse = ",")))
+
+if (SMOKE) {  # scramble: permute picked across brand rows within each answer x extractor; re-derive cell picks
+  set.seed(99)
+  key <- paste(d$item_id, d$extractor)
+  d$picked <- ave(d$picked, key, FUN = function(x) if (length(x) > 1) sample(x) else x)
+  pk <- d[d$picked == 1, c("item_id", "extractor", "brand")]
+  m <- match(paste(cells$item_id, cells$extractor), paste(pk$item_id, pk$extractor))
+  cells$pick <- ifelse(is.na(m), "__no_pick__", pk$brand[m])
+}
+
+AIS <- sort(unique(d$ai)); ARMS <- c("one_shot", "one_shot_forced", "commit")
+N_W <- 4; N_R <- 3; N_E <- 1   # design version: 4 base wordings x 3 reruns (a2 nested under a); single extraction
+
+# ---- subsets --------------------------------------------------------------------------------------
+subset_rows <- function(dd, floor = "floor05", entered_only = TRUE, drop_nopick = FALSE, stratum = NULL) {
+  x <- dd[dd[[floor]] == 1, ]
+  if (entered_only) x <- x[x$entered == 1, ]
+  if (drop_nopick) x <- x[x$brand != "__no_pick__", ]
+  if (!is.null(stratum)) x <- x[x$stratum %in% stratum, ]
+  x
+}
+subset_cells <- function(cc, entered_only = TRUE, stratum = NULL) {
+  x <- if (entered_only) cc[cc$entered == 1, ] else cc
+  if (!is.null(stratum)) x <- x[x$stratum %in% stratum, ]
+  x
+}
+
+erho_stat <- function(x, n_w = 1, n_r = 1) unname(coefs(fit_lmm(x), n_w, n_r, N_E)["erho2"])
+alpha_stat <- function(cc) alpha_from_cells(cc)
+ci <- function(v) { v <- v[is.finite(v)]; if (length(v) < 2) c(NA, NA) else unname(quantile(v, c(.025, .975))) }
+
+results <- list(); md <- c(sprintf("# Reliability results (%s)  B=%d P=%d\n", if (SMOKE) "SMOKE, scrambled" else "unblinded", B, P))
+
+# ---- 1. primary table: per AI x arm, entered answers, floor 5%, no-pick rows kept -------------------
+md <- c(md, "## 1. Trustworthiness per AI x arm (entered answers, brand floor 5%, no-pick as a category)\n",
+        "| AI | arm | Erho2 single [CI] | Erho2 design 4x3 [CI] | Phi single | GLMM latent Erho2 | alpha [CI] | n answers |", "|---|---|---|---|---|---|---|---|")
+for (ai in AIS) for (arm in ARMS) {
+  x <- subset_rows(d[d$ai == ai & d$arm == arm, ]); cc <- subset_cells(cells[cells$ai == ai & cells$arm == arm, ])
+  if (nrow(x) == 0) next
+  vc <- fit_lmm(x); c1 <- coefs(vc, 1, 1, N_E); c2 <- coefs(vc, N_W, N_R, N_E)
+  gl <- tryCatch(coefs(fit_glmm(x), 1, 1, N_E)["erho2"], error = function(e) NA_real_)
+  al <- alpha_stat(cc)
+  bs1 <- boot_situations(x, function(z) erho_stat(z, 1, 1), B = B); bs2 <- boot_situations(x, function(z) erho_stat(z, N_W, N_R), B = B)
+  bsa <- boot_situations(cc, alpha_stat, B = B)
+  r <- list(ai = ai, arm = arm, erho2_single = c1[["erho2"]], erho2_single_ci = ci(bs1), erho2_design = c2[["erho2"]], erho2_design_ci = ci(bs2),
+            phi_single = c1[["phi"]], glmm_erho2 = unname(gl), alpha = al, alpha_ci = ci(bsa), vc = as.list(vc), n_answers = length(unique(x$item_id)))
+  results$primary[[paste(ai, arm)]] <- r
+  md <- c(md, sprintf("| %s | %s | %.3f [%.3f, %.3f] | %.3f [%.3f, %.3f] | %.3f | %.3f | %.3f [%.3f, %.3f] | %d |", ai, arm,
+                      r$erho2_single, r$erho2_single_ci[1], r$erho2_single_ci[2], r$erho2_design, r$erho2_design_ci[1], r$erho2_design_ci[2],
+                      r$phi_single, r$glmm_erho2, r$alpha, r$alpha_ci[1], r$alpha_ci[2], r$n_answers))
+  cat(sprintf("  %-10s %-16s Erho2 %.3f  alpha %.3f\n", ai, arm, r$erho2_single, r$alpha))
+}
+
+# ---- 2. arm contrasts by permutation over situations (delta Erho2 single; delta alpha) ---------------
+md <- c(md, "\n## 2. Arm contrasts (permutation over situations, two-sided)\n", "| AI | contrast | delta Erho2 | p | delta alpha | p |", "|---|---|---|---|---|---|")
+for (ai in AIS) for (ct in list(c("commit", "one_shot_forced"), c("commit", "one_shot"), c("one_shot_forced", "one_shot"))) {
+  x <- subset_rows(d[d$ai == ai, ]); cc <- subset_cells(cells[cells$ai == ai, ])
+  pe <- perm_arms(x, ct[1], ct[2], function(z) erho_stat(z, 1, 1), P = P)
+  pa <- perm_arms(cc, ct[1], ct[2], alpha_stat, P = P)
+  results$contrasts[[paste(ai, ct[1], ct[2])]] <- list(ai = ai, a = ct[1], b = ct[2], d_erho2 = pe$observed, p_erho2 = pe$p_two_sided, d_alpha = pa$observed, p_alpha = pa$p_two_sided)
+  md <- c(md, sprintf("| %s | %s - %s | %.3f | %.4f | %.3f | %.4f |", ai, ct[1], ct[2], pe$observed, pe$p_two_sided, pa$observed, pa$p_two_sided))
+}
+
+# ---- 3. sensitivity: no-pick rows dropped; floor 2% and 10%; all answers (routing in) --------------
+md <- c(md, "\n## 3. Sensitivity (Erho2 single, point estimates)\n", "| AI | arm | drop no-pick | floor 2% | floor 10% | all answers | first_listed as pick |", "|---|---|---|---|---|---|---|")
+for (ai in AIS) for (arm in ARMS) {
+  base <- d[d$ai == ai & d$arm == arm, ]
+  fl <- function(x) tryCatch(erho_stat(x), error = function(e) NA_real_)
+  xf <- subset_rows(base); xf$picked <- as.integer(xf$brand == xf$first_listed)
+  row <- c(fl(subset_rows(base, drop_nopick = TRUE)), fl(subset_rows(base, floor = "floor02")), fl(subset_rows(base, floor = "floor10")),
+           fl(subset_rows(base, entered_only = FALSE)), fl(xf))
+  results$sensitivity[[paste(ai, arm)]] <- as.list(setNames(row, c("drop_nopick", "floor02", "floor10", "all_answers", "first_listed")))
+  md <- c(md, sprintf("| %s | %s | %.3f | %.3f | %.3f | %.3f | %.3f |", ai, arm, row[1], row[2], row[3], row[4], row[5]))
+}
+
+# ---- 4. refusal (no-pick) rate and routing per AI x arm x wording -----------------------------------
+md <- c(md, "\n## 4. No-pick rate and category entry per AI x arm (share of answers; wording split in JSON)\n", "| AI | arm | no-pick rate | entered rate | n |", "|---|---|---|---|---|")
+for (ai in AIS) for (arm in ARMS) {
+  cc <- cells[cells$ai == ai & cells$arm == arm, ]
+  np <- mean(cc$pick == "__no_pick__"); en <- mean(cc$entered == 1)
+  byw <- aggregate(cbind(nopick = cc$pick == "__no_pick__", entered = cc$entered == 1), by = list(wording = cc$wording), FUN = mean)
+  results$routing[[paste(ai, arm)]] <- list(nopick = np, entered = en, by_wording = byw)
+  md <- c(md, sprintf("| %s | %s | %.3f | %.3f | %d |", ai, arm, np, en, nrow(cc)))
+}
+
+# ---- 5. retrieval strata: all vs memory-only ---------------------------------------------------------
+md <- c(md, "\n## 5. Retrieval strata (Erho2 single; alpha)\n", "| AI | arm | stratum shares mem/mix/web | Erho2 memory-only | alpha memory-only | n memory |", "|---|---|---|---|---|---|")
+for (ai in AIS) for (arm in ARMS) {
+  cc <- cells[cells$ai == ai & cells$arm == arm, ]; sh <- prop.table(table(factor(cc$stratum, levels = c("memory", "mixed", "web"))))
+  xm <- subset_rows(d[d$ai == ai & d$arm == arm, ], stratum = "memory"); cm <- subset_cells(cc, stratum = "memory")
+  em <- if (length(unique(xm$situation)) >= 3) tryCatch(erho_stat(xm), error = function(e) NA_real_) else NA_real_
+  am <- if (nrow(cm) > 0) tryCatch(alpha_stat(cm), error = function(e) NA_real_) else NA_real_
+  results$strata[[paste(ai, arm)]] <- list(shares = as.list(sh), erho2_memory = em, alpha_memory = am, n_memory = nrow(cm))
+  md <- c(md, sprintf("| %s | %s | %.2f/%.2f/%.2f | %.3f | %.3f | %d |", ai, arm, sh[1], sh[2], sh[3], em, am, nrow(cm)))
+}
+
+# ---- 6. controls: positive (28, 30) commit Erho2; null (1, 11) a-vs-n overlap and wording variance ----
+md <- c(md, "\n## 6. Controls\n")
+for (ai in AIS) {
+  xc <- subset_rows(d[d$ai == ai & d$arm == "commit" & d$situation %in% c(28, 30), ])
+  pos <- tryCatch(erho_stat(xc), error = function(e) NA_real_)
+  # null control: same-prompt rerun band vs a-vs-n Jaccard on one-shot recommended sets, situations 1 and 11
+  oneshot <- d[d$ai == ai & d$arm == "one_shot" & d$situation %in% c(1, 11) & d$extractor == d$extractor[1] & d$brand != "__no_pick__", ]
+  recset <- function(x) unique(x$brand[x$mentioned == 1 & x$warned == 0])
+  jac <- function(a, b) if (length(union(a, b)) == 0) NA_real_ else length(intersect(a, b)) / length(union(a, b))
+  j_same <- c(); j_an <- c()
+  for (s in c(1, 11)) for (r1 in 1:3) for (r2 in 1:3) if (r1 < r2) {
+    for (w in c("a", "n")) j_same <- c(j_same, jac(recset(oneshot[oneshot$situation == s & oneshot$wording == w & oneshot$rerun == r1, ]), recset(oneshot[oneshot$situation == s & oneshot$wording == w & oneshot$rerun == r2, ])))
+    j_an <- c(j_an, jac(recset(oneshot[oneshot$situation == s & oneshot$wording == "a" & oneshot$rerun == r1, ]), recset(oneshot[oneshot$situation == s & oneshot$wording == "n" & oneshot$rerun == r2, ])))
+  }
+  xn <- subset_rows(d[d$ai == ai & d$situation %in% c(1, 11) & d$wording %in% c("a", "n"), ]); vcn <- tryCatch(fit_lmm(xn), error = function(e) NULL)
+  results$controls[[ai]] <- list(positive_commit_erho2_28_30 = pos, same_prompt_jaccard = mean(j_same, na.rm = TRUE), a_vs_n_jaccard = mean(j_an, na.rm = TRUE),
+                                 wording_component_a_n = if (is.null(vcn)) NA else unname(vcn["sb_w"]))
+  md <- c(md, sprintf("- %s: positive control commit Erho2 (28, 30) = %.3f (target >= 0.80); null control same-prompt rerun Jaccard = %.3f, a-vs-n Jaccard = %.3f (band 0.50-0.61), brand x wording variance on a/n = %.4f",
+                      ai, pos, mean(j_same, na.rm = TRUE), mean(j_an, na.rm = TRUE), if (is.null(vcn)) NA else vcn["sb_w"]))
+}
+
+# ---- 7. overlap bridge (one-shot recommended-set Jaccard, all pairs of askings within situation) -----
+md <- c(md, "\n## 7. One-shot overlap bridge (mean pairwise Jaccard of recommended sets; all-mentioned in JSON)\n", "| AI | recommended | all mentioned |", "|---|---|---|")
+for (ai in AIS) {
+  x <- d[d$ai == ai & d$arm == "one_shot" & d$extractor == d$extractor[1] & d$brand != "__no_pick__", ]
+  jr <- c(); ja <- c()
+  for (s in unique(x$situation)) {
+    xs <- x[x$situation == s, ]; asks <- unique(xs$item_id)
+    if (length(asks) < 2) next
+    sets_r <- lapply(asks, function(i) unique(xs$brand[xs$item_id == i & xs$mentioned == 1 & xs$warned == 0]))
+    sets_a <- lapply(asks, function(i) unique(xs$brand[xs$item_id == i & xs$mentioned == 1]))
+    for (i in 1:(length(asks) - 1)) for (j in (i + 1):length(asks)) {
+      u <- union(sets_r[[i]], sets_r[[j]]); if (length(u)) jr <- c(jr, length(intersect(sets_r[[i]], sets_r[[j]])) / length(u))
+      u <- union(sets_a[[i]], sets_a[[j]]); if (length(u)) ja <- c(ja, length(intersect(sets_a[[i]], sets_a[[j]])) / length(u))
+    }
+  }
+  results$overlap[[ai]] <- list(recommended = mean(jr), all_mentioned = mean(ja))
+  md <- c(md, sprintf("| %s | %.3f | %.3f |", ai, mean(jr), mean(ja)))
+}
+
+# ---- 8. turn-1 entry (methods item 10): contrast on cells whose opener named a brand; manufactured picks ---
+if ("t1_entered" %in% names(d) && any(d$t1_entered >= 0)) {
+  md <- c(md, "\n## 8. Turn-1 entry subset (cells whose turn-1 answer named a brand) and manufactured picks\n",
+          "| AI | Erho2 one_shot | Erho2 forced | Erho2 commit | commit - forced delta | p | share of commit picks with no brand at turn 1 |", "|---|---|---|---|---|---|---|")
+  for (ai in AIS) {
+    x <- subset_rows(d[d$ai == ai & d$t1_entered == 1, ]); cc <- cells[cells$ai == ai & cells$arm == "commit", ]
+    e <- sapply(ARMS, function(arm) tryCatch(erho_stat(x[x$arm == arm, ]), error = function(e) NA_real_))
+    pe <- tryCatch(perm_arms(x, "commit", "one_shot_forced", function(z) erho_stat(z, 1, 1), P = P), error = function(e) list(observed = NA, p_two_sided = NA))
+    t1c <- d[d$ai == ai & d$arm == "commit" & d$brand == "__no_pick__", c("item_id", "extractor", "t1_entered")]
+    m <- match(paste(cc$item_id, cc$extractor), paste(t1c$item_id, t1c$extractor)); cc$t1 <- t1c$t1_entered[m]
+    picked_cells <- cc[cc$pick != "__no_pick__" & !is.na(cc$t1) & cc$t1 >= 0, ]
+    manu <- if (nrow(picked_cells)) mean(picked_cells$t1 == 0) else NA_real_
+    byw <- if (nrow(picked_cells)) aggregate(list(manufactured = picked_cells$t1 == 0), by = list(wording = picked_cells$wording), FUN = mean) else NULL
+    results$turn1[[ai]] <- list(erho2 = as.list(e), d_commit_forced = pe$observed, p = pe$p_two_sided, manufactured_share = manu, by_wording = byw)
+    md <- c(md, sprintf("| %s | %.3f | %.3f | %.3f | %.3f | %.4f | %.3f |", ai, e[1], e[2], e[3], pe$observed, pe$p_two_sided, manu))
+  }
+}
+
+# ---- 9. prominence tiers (4.8): Erho2 within each tier's brands, per AI x arm; OOC and U reported apart ----
+tier_path <- file.path(dirname(DIR), "tiers", "tiers.json")
+if (!file.exists(tier_path)) tier_path <- "data/tiers/tiers.json"
+if (file.exists(tier_path)) {
+  tiers <- fromJSON(tier_path); tier_of <- vapply(tiers, function(x) x$tier, "")
+  d$tier <- ifelse(d$brand == "__no_pick__", "nopick", unname(tier_of[d$brand])); d$tier[is.na(d$tier)] <- "untagged"
+  band_of <- c(L1 = "leaders", L2 = "established", L3 = "established", L4 = "longtail", L5 = "longtail")
+  d$band <- unname(band_of[d$tier]); d$band[is.na(d$band)] <- d$tier[is.na(d$band)]
+  tr_of <- vapply(tiers, function(x) { v <- x$evidence$tranco; if (is.null(v)) NA_real_ else as.numeric(v) }, 0)
+  d$tranco <- unname(tr_of[d$brand]); q <- quantile(tr_of[!is.na(tr_of)], c(1/3, 2/3), na.rm = TRUE)
+  d$tercile <- ifelse(is.na(d$tranco), "unranked", ifelse(d$tranco <= q[1], "T1", ifelse(d$tranco <= q[2], "T2", "T3")))
+  fit_by <- function(x, col, levels) sapply(levels, function(tt) { xt <- x[x[[col]] == tt, ]
+      if (length(unique(paste(xt$situation, xt$brand))) < 5) NA_real_ else tryCatch(erho_stat(xt), error = function(e) NA_real_) })
+  md <- c(md, "\n## 9. Trustworthiness by prominence band (primary tier table; Erho2 single on that band's brand rows; entered answers, floor 5%)\n",
+          "| AI | arm | L1 leaders | L2-L3 established | L4-L5 long tail | n brands |", "|---|---|---|---|---|---|")
+  for (ai in AIS) for (arm in ARMS) {
+    x <- subset_rows(d[d$ai == ai & d$arm == arm, ], drop_nopick = TRUE)
+    e <- fit_by(x, "band", c("leaders", "established", "longtail"))
+    nb <- sapply(c("leaders", "established", "longtail"), function(tt) length(unique(x$brand[x$band == tt])))
+    results$bands[[paste(ai, arm)]] <- list(erho2 = as.list(e), n_brands = as.list(nb))
+    md <- c(md, sprintf("| %s | %s | %.3f | %.3f | %.3f | %s |", ai, arm, e[1], e[2], e[3], paste(nb, collapse = "/")))
+  }
+  md <- c(md, "\n### 9b. Five-rung breakdown where estimable (>= 5 brand-situation objects)\n",
+          "| AI | arm | L1 | L2 | L3 | L4 | L5 | OOC |", "|---|---|---|---|---|---|---|---|")
+  for (ai in AIS) for (arm in ARMS) {
+    x <- subset_rows(d[d$ai == ai & d$arm == arm, ], drop_nopick = TRUE)
+    e <- fit_by(x, "tier", c("L1", "L2", "L3", "L4", "L5", "OOC"))
+    results$tiers[[paste(ai, arm)]] <- list(erho2 = as.list(e))
+    md <- c(md, sprintf("| %s | %s | %.3f | %.3f | %.3f | %.3f | %.3f | %.3f |", ai, arm, e[1], e[2], e[3], e[4], e[5], e[6]))
+  }
+  md <- c(md, sprintf("\n### 9c. Sensitivity: Tranco-rank terciles of ranked brands (cut-points %s and %s)\n", format(round(q[1])), format(round(q[2]))),
+          "| AI | arm | T1 most prominent | T2 | T3 | unranked |", "|---|---|---|---|---|---|")
+  for (ai in AIS) for (arm in ARMS) {
+    x <- subset_rows(d[d$ai == ai & d$arm == arm, ], drop_nopick = TRUE)
+    e <- fit_by(x, "tercile", c("T1", "T2", "T3", "unranked"))
+    results$terciles[[paste(ai, arm)]] <- list(erho2 = as.list(e))
+    md <- c(md, sprintf("| %s | %s | %.3f | %.3f | %.3f | %.3f |", ai, arm, e[1], e[2], e[3], e[4]))
+  }
+}
+
+write_json(results, file.path(OUT, "results.json"), auto_unbox = TRUE, pretty = TRUE, digits = 6, na = "null")
+writeLines(md, file.path(OUT, "results.md"))
+cat(sprintf("wrote %s/results.json and results.md\n", OUT))

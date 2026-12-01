@@ -1,0 +1,39 @@
+{
+  "_note": "Fields entered in the Zenodo upload form. All-versions DOI 10.5281/zenodo.24698329; version 1.0 is 10.5281/zenodo.24698330 (2026-11-30), version 1.1 adds Figures 2 and 3 and Table 1 to the paper, version 1.2 updates the conflict-of-interest paragraph (project discontinued).",
+  "resource_type": "Publication / Preprint",
+  "title": "Do AI assistants have stable brand preferences?",
+  "creators": [
+    {
+      "name": "Walia, Dhruv",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "publication_date": "2026-11-30",
+  "version": "1.2",
+  "description": "Paper, preregistration, deviations list, summary results, code and data for a preregistered study of whether GPT-5.6, Gemini 3.8 Flash and Claude Sonnet 5 pick the same brand when a B2B software buying question is reworded and asked again (20 situations, 5 wordings, 3 reruns, 3 ways of asking; 3,024 answers collected 2026-09-23 to 24). rerun.sh rebuilds every reported number from the included data without API calls.",
+  "keywords": [
+    "large language models",
+    "brand recommendations",
+    "reliability",
+    "generalizability theory",
+    "Krippendorff's alpha",
+    "preregistered",
+    "AI search"
+  ],
+  "access": "Public (files and record)",
+  "license": "Two licences: MIT for code; CC BY 4.0 for queries, data and documents (Zenodo form: pick CC BY 4.0 as the record licence and keep the LICENSE file, which names MIT for the code).",
+  "related_identifiers": [
+    {
+      "relation": "Is supplement to / documents",
+      "identifier": "https://osf.io/sn23j/",
+      "note": "OSF preregistration (registered 2026-09-23)"
+    },
+    {
+      "relation": "Is supplemented by",
+      "identifier": "https://github.com/d-walia/belief-stability-study",
+      "note": "code repository (public at publication)"
+    }
+  ],
+  "funding": "None",
+  "notes": "Conflict of interest: while this study ran, the author was building a commercial product related to this question. The project has since been discontinued, for reasons unrelated to this study. No grants were received."
+}

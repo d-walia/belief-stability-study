@@ -1,0 +1,9 @@
+main.pdf
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+arxiv-upload/
+arxiv-upload.zip
+main.bbl

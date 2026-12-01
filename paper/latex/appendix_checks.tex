@@ -1,0 +1,13 @@
+In the controls, when the pick was asked for in a follow-up, all three assistants picked GitHub for code hosting and Figma for design tools every time. The cap table control was more split. Its top brand took 73\% of picks for GPT, 73\% for Gemini and 53\% for Claude, and this control could not be scored on the registered statistic. The CAD control was also split. Autodesk took 53\% of picks for GPT and 80\% for Claude, and Gemini picked SolidWorks most often (47\%).
+
+When we sent the same phrasing twice as a null control, the two sets of answers overlapped about as much as ordinary reruns do: 0.66 for GPT, 0.88 for Gemini and 0.68 for Claude, against 0.65, 0.88 and 0.66 for reruns.
+
+Consistency was higher for leading brands in every format. For established brands it was not at zero when a pick was asked for.
+
+This check is exploratory. For each assistant and question we took the leading brand, which is the brand the assistant picked most often when asked for one pick. Gemini and Claude still named that brand in 93\% of their answers under the problem phrasing, down from 98 to 100\% under the category phrasing. GPT named it in 43\% of its answers, down from 100\%, because it often named no brand.
+
+The three assistants ran at different thinking settings. GPT ran with reasoning effort set to ``none,'' and Claude used adaptive thinking, which lets it decide when to use additional reasoning. Gemini's configured thinking budget produced effectively no thinking tokens. To check whether this affected Gemini's results, we repeated the same-message requests for one pick at low and high thinking levels. Alpha rose from 0.569 to 0.608. That is a change of about 0.04, and the 90\% interval for the difference stayed within $-$0.10 to +0.10. We did not run this comparison for GPT or Claude, so the check does not show how changing their thinking settings would affect consistency.
+
+As an exploratory check, we ran the free-tier models of GPT and Gemini on 6 situations, and they fell inside the paid models' intervals on all 12 values. With only 6 situations, this is not a test that the tiers match.
+
+We first committed the analysis code after we had seen results. We recovered the earlier versions, and we list the changes made to the alias and tier tables after results were seen.

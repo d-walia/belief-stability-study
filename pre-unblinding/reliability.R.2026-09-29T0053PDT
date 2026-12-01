@@ -1,0 +1,150 @@
+#!/usr/bin/env Rscript
+# Reliability engine for STUDY.md 4.8. Sourced by run_analysis.R; also runnable on its own
+# for the synthetic check:  Rscript analysis/reliability.R --selftest
+#
+# Object of measurement: brand within situation (sb = situation:brand). Random facets:
+# wording (a2 nested under its base wording), rerun, extractor. Per AI, per arm.
+#   picked ~ 1 + (1|sb) + (1|sb:wording) + (1|sb:rerun) + (1|sb:extractor)
+#                + (1|wording) + (1|rerun) + (1|extractor)         [REML linear model]
+# Relative error  = sb:wording/n_w + sb:rerun/n_r + sb:extractor/n_e + residual/(n_w n_r n_e)
+# Absolute error  = relative error + wording/n_w + rerun/n_r + extractor/n_e
+# Erho2 = sb / (sb + relative);  Phi = sb / (sb + absolute).
+# Krippendorff's alpha (nominal): unit = situation, raters = the wording x rerun (x extractor)
+# askings, category = pick label ("__no_pick__" is a category).
+suppressMessages({ library(lme4); library(jsonlite) })
+
+FORMULA_LMM  <- picked ~ 1 + (1 | sb) + (1 | sb_w) + (1 | sb_r) + (1 | sb_e) + (1 | wording) + (1 | rerun) + (1 | extractor)
+FORMULA_GLMM <- FORMULA_LMM
+
+prep <- function(d) {
+  d$sb   <- factor(paste(d$situation, d$brand, sep = ":"))
+  d$sb_w <- factor(paste(d$sb, d$wording))
+  d$sb_r <- factor(paste(d$sb, d$rerun))
+  d$sb_e <- factor(paste(d$sb, d$extractor))
+  d$wording <- factor(d$wording); d$rerun <- factor(d$rerun); d$extractor <- factor(d$extractor)
+  d
+}
+
+vc_of <- function(m) {
+  v <- as.data.frame(VarCorr(m))
+  out <- setNames(v$vcov, ifelse(v$grp == "Residual", "residual", v$grp))
+  for (k in c("sb", "sb_w", "sb_r", "sb_e", "wording", "rerun", "extractor", "residual")) if (is.na(out[k])) out[k] <- 0
+  out
+}
+
+coefs <- function(vc, n_w, n_r, n_e) {
+  rel <- vc["sb_w"] / n_w + vc["sb_r"] / n_r + vc["sb_e"] / n_e + vc["residual"] / (n_w * n_r * n_e)
+  abs <- rel + vc["wording"] / n_w + vc["rerun"] / n_r + vc["extractor"] / n_e
+  c(erho2 = unname(vc["sb"] / (vc["sb"] + rel)), phi = unname(vc["sb"] / (vc["sb"] + abs)))
+}
+
+fit_lmm <- function(d) {
+  d <- prep(d)
+  m <- suppressWarnings(suppressMessages(lmer(FORMULA_LMM, data = d, REML = TRUE,
+        control = lmerControl(check.conv.singular = "ignore", calc.derivs = FALSE))))
+  vc_of(m)
+}
+
+# GLMM (Laplace) latent-scale reliability: residual on the logit scale is pi^2/3.
+fit_glmm <- function(d) {
+  d <- prep(d)
+  m <- suppressWarnings(suppressMessages(glmer(FORMULA_GLMM, data = d, family = binomial, nAGQ = 1,
+        control = glmerControl(check.conv.singular = "ignore", calc.derivs = FALSE,
+                               optimizer = "bobyqa", optCtrl = list(maxfun = 2e4)))))
+  vc <- vc_of(m); vc["residual"] <- pi^2 / 3; vc
+}
+
+reliability <- function(d, n_w = 1, n_r = 1, n_e = 1, glmm = FALSE) {
+  vc <- if (glmm) fit_glmm(d) else fit_lmm(d)
+  c(coefs(vc, n_w, n_r, n_e), vc)
+}
+
+# ---- Krippendorff's alpha, nominal, from a units x raters matrix of category labels (NA = missing)
+kripp_alpha_nominal <- function(mat) {
+  mat <- as.matrix(mat); n_u <- nrow(mat)
+  vals <- sort(unique(na.omit(as.vector(mat)))); k <- length(vals)
+  if (k < 2) return(NA_real_)
+  # coincidence matrix
+  o <- matrix(0, k, k, dimnames = list(vals, vals))
+  for (u in seq_len(n_u)) {
+    row <- na.omit(mat[u, ]); m_u <- length(row)
+    if (m_u < 2) next
+    for (i in seq_along(row)) for (j in seq_along(row)) if (i != j) o[row[i], row[j]] <- o[row[i], row[j]] + 1 / (m_u - 1)
+  }
+  n_c <- rowSums(o); n <- sum(n_c)
+  if (n <= 1) return(NA_real_)
+  D_o <- (n - sum(diag(o))) / n                  # observed disagreement (nominal: delta = 1 off-diagonal)
+  D_e <- (n^2 - sum(n_c^2)) / (n * (n - 1))      # expected disagreement
+  if (D_e == 0) return(NA_real_)
+  1 - D_o / D_e
+}
+
+# cells: one row per answer x extractor with situation, wording, rerun, extractor, pick
+alpha_from_cells <- function(cells, raters = c("wording", "rerun", "extractor")) {
+  cells$rater <- do.call(paste, c(cells[raters], sep = "|"))
+  units <- sort(unique(cells$situation)); rs <- sort(unique(cells$rater))
+  mat <- matrix(NA_character_, length(units), length(rs), dimnames = list(units, rs))
+  for (i in seq_len(nrow(cells))) mat[as.character(cells$situation[i]), cells$rater[i]] <- cells$pick[i]
+  kripp_alpha_nominal(mat)
+}
+
+# ---- resampling over situations (keeping every rerun attached)
+boot_situations <- function(d, stat_fn, B = 2000, seed = 1) {
+  set.seed(seed); sits <- unique(d$situation); out <- numeric(B)
+  for (b in seq_len(B)) {
+    pick <- sample(sits, length(sits), replace = TRUE)
+    db <- do.call(rbind, lapply(seq_along(pick), function(i) { x <- d[d$situation == pick[i], ]; x$situation <- paste0(pick[i], "_", i); x }))
+    out[b] <- tryCatch(stat_fn(db), error = function(e) NA_real_)
+  }
+  out
+}
+
+# permutation test: within-situation relabelling of arm, statistic = delta(stat) between two arms
+perm_arms <- function(d, arm_a, arm_b, stat_fn, P = 5000, seed = 1) {
+  set.seed(seed)
+  d <- d[d$arm %in% c(arm_a, arm_b), ]
+  observed <- stat_fn(d[d$arm == arm_a, ]) - stat_fn(d[d$arm == arm_b, ])
+  sits <- unique(d$situation); null <- numeric(P)
+  for (p in seq_len(P)) {
+    dp <- d
+    for (s in sits) {                       # swap the two arms' cells within a situation with prob 1/2
+      if (runif(1) < 0.5) { idx <- dp$situation == s; a <- dp$arm[idx]; dp$arm[idx] <- ifelse(a == arm_a, arm_b, arm_a) }
+    }
+    null[p] <- tryCatch(stat_fn(dp[dp$arm == arm_a, ]) - stat_fn(dp[dp$arm == arm_b, ]), error = function(e) NA_real_)
+  }
+  list(observed = observed, p_two_sided = mean(abs(null) >= abs(observed), na.rm = TRUE), null = null)
+}
+
+# ---- synthetic check: known components, 20 situations x 6 brands x 4 wordings x 3 reruns x 2 extractors
+selftest <- function() {
+  set.seed(7); S <- 20; Bn <- 6; W <- 4; R <- 3; E <- 2
+  sd_b <- 0.30; sd_bw <- 0.15; sd_br <- 0.10; sd_be <- 0.05; sd_res <- 0.20
+  g <- expand.grid(situation = 1:S, brand = 1:Bn, wording = 1:W, rerun = 1:R, extractor = 1:E)
+  b  <- rnorm(S * Bn, 0, sd_b);   names(b)  <- paste(1:S, rep(1:Bn, each = S))
+  bw <- rnorm(S * Bn * W, 0, sd_bw); br <- rnorm(S * Bn * R, 0, sd_br); be <- rnorm(S * Bn * E, 0, sd_be)
+  key <- function(...) paste(..., sep = ":")
+  g$y <- 0.3 + b[paste(g$situation, g$brand)] +
+    bw[as.integer(factor(key(g$situation, g$brand, g$wording)))] +
+    br[as.integer(factor(key(g$situation, g$brand, g$rerun)))] +
+    be[as.integer(factor(key(g$situation, g$brand, g$extractor)))] + rnorm(nrow(g), 0, sd_res)
+  g$picked <- g$y  # continuous outcome for the component check
+  vc <- fit_lmm(g)
+  truth <- c(sb = sd_b^2, sb_w = sd_bw^2, sb_r = sd_br^2, sb_e = sd_be^2, residual = sd_res^2)
+  cat("component   true   estimated\n")
+  for (k in names(truth)) cat(sprintf("%-10s %6.4f  %6.4f\n", k, truth[k], vc[k]))
+  co1 <- coefs(vc, 1, 1, 1); co2 <- coefs(vc, 4, 3, 1)
+  tr1 <- coefs(truth, 1, 1, 1); tr2 <- coefs(truth, 4, 3, 1)
+  cat(sprintf("Erho2 single-answer: true %.3f est %.3f | design 4x3: true %.3f est %.3f\n", tr1["erho2"], co1["erho2"], tr2["erho2"], co2["erho2"]))
+  # alpha check: perfectly consistent raters -> 1; random -> ~0
+  m1 <- matrix(rep(c("a", "b", "c", "d"), each = 6), 4, 6, byrow = FALSE)
+  m0 <- matrix(sample(c("a", "b", "c"), 240, TRUE), 40, 6)
+  cat(sprintf("alpha consistent %.3f, alpha random %.3f\n", kripp_alpha_nominal(m1), kripp_alpha_nominal(m0)))
+  # binary outcome + GLMM smoke test on a forced-pick structure
+  g$picked <- as.integer(g$y > quantile(g$y, 0.8))
+  vg <- tryCatch(fit_glmm(g), error = function(e) { cat("glmm error:", conditionMessage(e), "\n"); NULL })
+  if (!is.null(vg)) cat(sprintf("GLMM latent Erho2 (single) %.3f\n", coefs(vg, 1, 1, 1)["erho2"]))
+  t0 <- Sys.time(); bs <- boot_situations(g, function(x) coefs(fit_lmm(x), 1, 1, 1)["erho2"], B = 20)
+  cat(sprintf("bootstrap 20 resamples: mean %.3f sd %.3f, %.1fs per fit\n", mean(bs, na.rm = TRUE), sd(bs, na.rm = TRUE), as.numeric(Sys.time() - t0, units = "secs") / 20))
+}
+
+if (!interactive() && any(commandArgs(trailingOnly = TRUE) == "--selftest")) selftest()

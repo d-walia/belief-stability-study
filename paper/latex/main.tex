@@ -1,0 +1,29 @@
+% Generated parts: title.tex, abstract.tex, sections.tex, endmatter.tex, appendix_checks.tex (build_from_page.py; edit the writing page, not them)
+% and appendix_record.tex (build_appendix.py; edit DEVIATIONS.md and APPENDIX.md, not it).
+% Build: tectonic main.tex. arXiv bundle: ./make_arxiv_bundle.sh
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\else\usepackage{fontspec}\fi % pdfLaTeX on arXiv, XeTeX with tectonic
+\usepackage[margin=1in]{geometry}
+\usepackage[authoryear,round]{natbib}
+\usepackage{graphicx,booktabs,xcolor,enumitem}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}\usetikzlibrary{calc,positioning}
+\usepackage[hidelinks]{hyperref}\def\UrlBreaks{\do\/\do-}
+\pgfplotsset{discard if not/.style 2 args={x filter/.append code={\edef\tempa{\thisrow{#1}}\edef\tempb{#2}\ifx\tempa\tempb\else\def\pgfmathresult{inf}\fi}}}
+\title{\input{title.tex}}
+\author{Dhruv Walia\\Independent researcher\\\texttt{dhruvwalia2019@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}\input{abstract.tex}\end{abstract}
+\input{sections.tex}
+\section*{End matter}
+\input{endmatter.tex}
+\bibliographystyle{plainnat}
+\bibliography{../related,../methods}
+\clearpage
+\appendix
+\section{Supporting checks}\label{app:checks}
+\input{appendix_checks.tex}
+\input{appendix_record.tex}
+\end{document}
