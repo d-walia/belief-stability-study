@@ -1,0 +1,56 @@
+computing numbers (about 2-4 minutes)...
+  openai one_shot              alpha        this 0.397997  Mac 0.397997  diff 5.6e-17
+  openai one_shot              lmm_single   this 0.129728  Mac 0.129729  diff 4.8e-07
+  openai one_shot              lmm_design   this 0.400570  Mac 0.400571  diff 7.8e-07
+  openai one_shot              glmm_single  this 0.433388  Mac 0.433388  diff 1.1e-08
+  openai one_shot              glmm_design  this 0.766524  Mac 0.766524  diff 3.4e-09
+  openai one_shot_forced       alpha        this 0.607124  Mac 0.607124  diff 4.4e-16
+  openai one_shot_forced       lmm_single   this 0.461389  Mac 0.461389  diff 1.2e-09
+  openai one_shot_forced       lmm_design   this 0.799244  Mac 0.799244  diff 1.1e-09
+  openai one_shot_forced       glmm_single  this 0.514270  Mac 0.514270  diff 1.3e-08
+  openai one_shot_forced       glmm_design  this 0.829211  Mac 0.829211  diff 6.2e-09
+  openai commit                alpha        this 0.580787  Mac 0.580787  diff 7.8e-16
+  openai commit                lmm_single   this 0.429954  Mac 0.429901  diff 5.4e-05
+  openai commit                lmm_design   this 0.768382  Mac 0.768342  diff 3.9e-05
+  openai commit                glmm_single  this 0.407517  Mac 0.407517  diff 5.3e-07
+  openai commit                glmm_design  this 0.735777  Mac 0.735777  diff 4.1e-07
+  gemini one_shot              alpha        this 0.259299  Mac 0.259299  diff 8.9e-16
+  gemini one_shot              lmm_single   this 0.411593  Mac 0.411570  diff 2.3e-05
+  gemini one_shot              lmm_design   this 0.806020  Mac 0.806003  diff 1.7e-05
+  gemini one_shot              glmm_single  this 0.477306  Mac 0.477306  diff 4.5e-08
+  gemini one_shot              glmm_design  this 0.812121  Mac 0.812121  diff 2.9e-08
+  gemini one_shot_forced       alpha        this 0.606970  Mac 0.606970  diff 3.3e-16
+  gemini one_shot_forced       lmm_single   this 0.488089  Mac 0.488133  diff 4.4e-05
+  gemini one_shot_forced       lmm_design   this 0.802375  Mac 0.802406  diff 3.1e-05
+  gemini one_shot_forced       glmm_single  this 0.505116  Mac 0.505116  diff 6.4e-08
+  gemini one_shot_forced       glmm_design  this 0.823006  Mac 0.823006  diff 3.8e-08
+  gemini commit                alpha        this 0.617441  Mac 0.617441  diff 4.4e-16
+  gemini commit                lmm_single   this 0.521087  Mac 0.521082  diff 4.7e-06
+  gemini commit                lmm_design   this 0.840651  Mac 0.840646  diff 5.3e-06
+  gemini commit                glmm_single  this 0.508907  Mac 0.508907  diff 3.7e-09
+  gemini commit                glmm_design  this 0.837995  Mac 0.837995  diff 2.5e-09
+  anthropic one_shot           alpha        this 0.168141  Mac 0.168141  diff 3.9e-16
+  anthropic one_shot           lmm_single   this 0.406344  Mac 0.406365  diff 2.2e-05
+  anthropic one_shot           lmm_design   this 0.816497  Mac 0.816511  diff 1.4e-05
+  anthropic one_shot           glmm_single  this 0.694637  Mac 0.686830  diff 7.8e-03
+  anthropic one_shot           glmm_design  this 0.920808  Mac 0.915792  diff 5.0e-03
+  anthropic one_shot_forced    alpha        this 0.558635  Mac 0.558635  diff 1.1e-16
+  anthropic one_shot_forced    lmm_single   this 0.469897  Mac 0.469953  diff 5.5e-05
+  anthropic one_shot_forced    lmm_design   this 0.837669  Mac 0.837704  diff 3.5e-05
+  anthropic one_shot_forced    glmm_single  this 0.652265  Mac 0.652266  diff 4.7e-07
+  anthropic one_shot_forced    glmm_design  this 0.907394  Mac 0.907394  diff 1.8e-07
+  anthropic commit             alpha        this 0.503505  Mac 0.503505  diff 3.3e-16
+  anthropic commit             lmm_single   this 0.397991  Mac 0.398007  diff 1.6e-05
+  anthropic commit             lmm_design   this 0.790256  Mac 0.790269  diff 1.3e-05
+  anthropic commit             glmm_single  this 0.605429  Mac 0.605429  diff 1.4e-08
+  anthropic commit             glmm_design  this 0.883297  Mac 0.883297  diff 3.5e-08
+  boot openai commit           max |diff| over 20 replicates 4.90e-03
+  boot gemini one_shot_forced  max |diff| over 20 replicates 8.80e-02
+
+BLAS here: /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 | Mac: /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib
+
+STOP - do not run. Differences:
+  - anthropic one_shot glmm_single differs by 7.8e-03 (tolerance 2e-03)
+ - anthropic one_shot glmm_design differs by 5.0e-03 (tolerance 2e-03)
+ - bootstrap replicates differ: boot gemini one_shot_forced 
+DONE

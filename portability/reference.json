@@ -1,0 +1,148 @@
+{
+  "env": {
+    "R": "4.6.1",
+    "packages": {
+      "lme4": "2.0.6",
+      "blme": "1.0.7",
+      "jsonlite": "2.0.0",
+      "Matrix": "1.7.5",
+      "minqa": "1.2.8",
+      "nloptr": "2.2.1"
+    },
+    "blas": "/opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib",
+    "os": "aarch64-apple-darwin25.4.0"
+  },
+  "inputs": {
+    "data/analysis/dataset.jsonl": "631603a2cd1ed10f6a999253d026533a",
+    "data/analysis/cells.jsonl": "05e76e4dff2e2b2ed153b37307613001",
+    "data/analysis/tier-free/dataset.jsonl": "7b2caa30b7b514954c7a01906cbbb8e9",
+    "data/analysis/tier-free/cells.jsonl": "188d48ec23175862fec855e152af5c37",
+    "data/analysis/tier-top/dataset.jsonl": "df59caaa9e220d9ec2ee5ad743379013",
+    "data/analysis/tier-top/cells.jsonl": "9e27fd1d63aed65d2f184edb82d6c234",
+    "data/analysis/controls-addendum/dataset.jsonl": "a9a5eb923a98e355a35683bef40bc730",
+    "data/analysis/controls-addendum/cells.jsonl": "927de42579fbdb36cdbf7d71943db15f",
+    "data/answers.jsonl": "cc78b35382e73e668a517cea8c1127ca",
+    "data/tier-free/answers.jsonl": "ba72a9916885ece170f226e6b5425d78",
+    "data/tier-top/answers.jsonl": "c77665c38088b9a552ee398bc0b584fd",
+    "data/tiers/tiers.json": "a65382ca5449c7607fccdb73597eb5b3",
+    "data/aliases.json": "8385f5bcf6aeb93ade071989fa2b92bf"
+  },
+  "code": {
+    "analysis/run_analysis.R": "0fb8b79942f6ba6995871ac6632cec4e",
+    "analysis/reliability.R": "dde3e3cab49ebfc2bc118843cfc028b3",
+    "analysis/tier_check_modelfree.R": "f8621cd2cf33e2240b85fef45443effc",
+    "analysis/pure_paraphrase.R": "1d0539ddcb201e263e827c36d492b4a9",
+    "analysis/addendum_controls.R": "de2818c20b64a4dfba410d62c4d81b3e",
+    "analysis/run_final_2026-10-05.sh": "f9b39f570814d38922a24474d45e3b4d"
+  },
+  "numbers": {
+    "openai one_shot": {
+      "glmm_single": 0.433388180696942,
+      "glmm_design": 0.766524436376673,
+      "lmm_single": 0.129728834336199,
+      "lmm_design": 0.400570886023566,
+      "alpha": 0.397997300179685
+    },
+    "openai one_shot_forced": {
+      "glmm_single": 0.514269959339604,
+      "glmm_design": 0.829211160083758,
+      "lmm_single": 0.461389039493939,
+      "lmm_design": 0.799244399920759,
+      "alpha": 0.607123850072226
+    },
+    "openai commit": {
+      "glmm_single": 0.40751740167761,
+      "glmm_design": 0.735777193413428,
+      "lmm_single": 0.429900837005843,
+      "lmm_design": 0.768342276990332,
+      "alpha": 0.580786603794797
+    },
+    "gemini one_shot": {
+      "glmm_single": 0.477305715373123,
+      "glmm_design": 0.812121361893147,
+      "lmm_single": 0.411570403528506,
+      "lmm_design": 0.806003030994706,
+      "alpha": 0.25929931760403
+    },
+    "gemini one_shot_forced": {
+      "glmm_single": 0.505116121115126,
+      "glmm_design": 0.823005789773827,
+      "lmm_single": 0.488133357947767,
+      "lmm_design": 0.802406154198133,
+      "alpha": 0.606969591960495
+    },
+    "gemini commit": {
+      "glmm_single": 0.508906986035207,
+      "glmm_design": 0.837995323582326,
+      "lmm_single": 0.521082071564129,
+      "lmm_design": 0.840645570200644,
+      "alpha": 0.617440943440803
+    },
+    "anthropic one_shot": {
+      "glmm_single": 0.686830315783636,
+      "glmm_design": 0.915791590107082,
+      "lmm_single": 0.406365275410985,
+      "lmm_design": 0.816511400515806,
+      "alpha": 0.168140620231143
+    },
+    "anthropic one_shot_forced": {
+      "glmm_single": 0.652265956952251,
+      "glmm_design": 0.90739391602663,
+      "lmm_single": 0.469952609413113,
+      "lmm_design": 0.837703886334426,
+      "alpha": 0.558634828273232
+    },
+    "anthropic commit": {
+      "glmm_single": 0.605429154886847,
+      "glmm_design": 0.883297325476149,
+      "lmm_single": 0.39800670482605,
+      "lmm_design": 0.790268846381415,
+      "alpha": 0.503505353481161
+    },
+    "boot openai commit": [
+      0.561658344588539,
+      0.553197140661044,
+      0.502169586454358,
+      0.662271309724833,
+      0.624539367007619,
+      0.542070970218452,
+      0.463027033398502,
+      0.401332110313951,
+      0.538186444465107,
+      0.548836274976368,
+      0.361216458354544,
+      0.564432202683144,
+      0.493684810366198,
+      0.580766165163138,
+      0.563008734596262,
+      0.653671431392996,
+      0.493472590848938,
+      0.578598122576326,
+      0.507214850200624,
+      0.627863195319304
+    ],
+    "boot gemini one_shot_forced": [
+      0.607234855147044,
+      0.379460587828517,
+      0.404925643553396,
+      0.465961214506829,
+      0.520429551508935,
+      0.511321667084523,
+      0.473786999755481,
+      0.461347074910602,
+      0.477250518149181,
+      0.508265412478587,
+      0.478281210215288,
+      0.523832761731724,
+      0.431063544477018,
+      0.583630702322974,
+      0.490686201964589,
+      0.599829687112298,
+      0.511591746304668,
+      0.372145850648162,
+      0.540277485255843,
+      0.549750515662024
+    ]
+  },
+  "made": "2026-10-05 19:23:24 PDT"
+}

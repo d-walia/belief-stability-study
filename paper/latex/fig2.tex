@@ -1,0 +1,16 @@
+% Figure 2: the design. Counts are the ones stated in Method (20 x 5 x 3 x 3 x 3 = 2,700; controls 324; total 3,024).
+\begin{tikzpicture}[font=\small, box/.style={draw=gray!70, rounded corners=2pt, minimum height=1.05cm, minimum width=2.25cm, align=center, inner sep=3pt},
+  note/.style={font=\footnotesize, align=center, text=black!75}, x=1cm, y=1cm]
+\node[box] (s) at (0,0) {20 buying\\situations};
+\node[box] (p) at (3.2,0) {5 phrasings};
+\node[box] (f) at (6.4,0) {3 formats};
+\node[box] (r) at (9.6,0) {3 runs};
+\node[box] (a) at (12.8,0) {3 assistants};
+\foreach \u/\v in {s/p, p/f, f/r, r/a} \node at ($(\u.east)!0.5!(\v.west)$) {$\times$};
+\node[note, below=3pt of s] {B2B software};
+\node[note, below=3pt of p] {wording and\\buyer requirements};
+\node[note, below=3pt of f] {plain, same message,\\follow-up turn};
+\node[note, below=3pt of r] {each combination\\asked 3 times};
+\node[note, below=3pt of a] {GPT-5.6,\\Gemini 3.8 Flash,\\Claude Sonnet 5};
+\node[font=\small, align=center] at (6.4,-2.45) {$20 \times 5 \times 3 \times 3 \times 3 = 2{,}700$ answers \quad + \quad 324 control answers \quad = \quad 3{,}024 answers};
+\end{tikzpicture}

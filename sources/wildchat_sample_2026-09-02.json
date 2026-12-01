@@ -1,0 +1,97 @@
+[
+ {
+  "q": "best crm",
+  "prompt": "Write a Customer Relationship management (CRM) Strategy on the topic \u201cMarket strategies of the enterprise\u201d with an indication of the literature used, the publication date of which will be from 2018 and issued in accordance with GOST",
+  "turns": 2
+ },
+ {
+  "q": "project management tool",
+  "prompt": "please provide best tools for project managment",
+  "turns": 4
+ },
+ {
+  "q": "project management tool",
+  "prompt": "I need you to write an article on the following topic: \u201cAccelerating Delivery: The Power of Process Automation in Software Project Management\u201d. The article should be more than 1000 words, should include the beginning, main part and conclusion.",
+  "turns": 2
+ },
+ {
+  "q": "project management tool",
+  "prompt": "Write an article on \"Accelerating Delivery: The Power of Process Automation in Software Project Management\". The article should be more than 1000 words, should include the beginning, main part and conclusion.",
+  "turns": 2
+ },
+ {
+  "q": "project management tool",
+  "prompt": "i need a prog like freeplane but better",
+  "turns": 2
+ },
+ {
+  "q": "payroll software",
+  "prompt": "An online retailer is looking to implement an enterprise platform. Which component of the enterprise platform will help the company capture, curate, and consume customer information to improve their services?\n\n\nCore Process\n\n\nExperience\n\n\nValues and Principles\n\n\nData and Insights",
+  "turns": 10
+ },
+ {
+  "q": "payroll software",
+  "prompt": "I want to sound like an expert in using Microsoft quickbooks for an interview, what should i mention as my knowledge",
+  "turns": 4
+ },
+ {
+  "q": "payroll software",
+  "prompt": "A company wants a more efficient means of hosting its servers and data centers, so they can focus more on core business activities.\n\nWhich type of platform would help the company?\n\n\nSoftware as a Service (SaaS)\n\n\nInfrastructure as a Service (IaaS)  \n\n\nPlatforms as a Service (PaaS)\n\n\nIntegration Platform as a Service (IPaaS)",
+  "turns": 10
+ },
+ {
+  "q": "payroll software",
+  "prompt": "Hi there, can you please help with my performance review: PERFORMANCE ELEMENTS -I take pride in my work and value doing my job to the best of my ability. I always deliver reports/projects in an accurate and timely manner. I am comfortable working independently to meet company goals as well as collaboratively as part of team.\t-- please help revise",
+  "turns": 32
+ },
+ {
+  "q": "payroll software",
+  "prompt": "Design beginner to advance course to learn everything about below skills. break each skill into multiple sub skills. Recommend top YouTube courses master each sub skill.\n\n1. Book-keeping and Accountancy",
+  "turns": 2
+ },
+ {
+  "q": "payroll software",
+  "prompt": "Which process of the enterprise platform interacts with vendors and manages the entire supply chain for a retail client?\n\n\nExperience\n\n\nCore Processing\n\n\nData\n\n\nFront Office",
+  "turns": 30
+ },
+ {
+  "q": "payroll software",
+  "prompt": "Which process of the enterprise platform interacts with vendors and manages the entire supply chain for a retail client?\n\n\nFront Office\n\n\nData\n\n\nCore Processing\n\n\nExperience",
+  "turns": 30
+ },
+ {
+  "q": "email marketing tool",
+  "prompt": "what is Event Marketing Software?",
+  "turns": 4
+ },
+ {
+  "q": "analytics tool",
+  "prompt": "in product recommendation for e-commerce company, what are the web analytics tools can we implement",
+  "turns": 16
+ },
+ {
+  "q": "analytics tool",
+  "prompt": "Best Digital Transformation Tools",
+  "turns": 6
+ },
+ {
+  "q": "analytics tool",
+  "prompt": "Need to create survey for employee of the month, which is the best tool to use.",
+  "turns": 2
+ },
+ {
+  "q": "analytics tool",
+  "prompt": "Act like a business and data analytics expert. I'm considering upskilling by learning to use either Tableau, Power BI, or KNIME tools. Which tool will make me most valuable in the current job market?",
+  "turns": 4
+ },
+ {
+  "q": "analytics tool",
+  "prompt": "Which QA testing tool can be integrated with JIRA besides Tesnity and XRay ?",
+  "turns": 10
+ },
+ {
+  "q": "analytics tool",
+  "prompt": "Write an in depth article, with FAQ section, to get ranking for the keywords: customer data experience platform, customer experience platform, what is a customer experience platform, personalise customer experience",
+  "turns": 4
+ }
+]

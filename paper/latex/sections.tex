@@ -1,0 +1,136 @@
+\section{Introduction}\label{sec:intro}
+
+In the last year, we've seen a new category of marketing software emerge to track and measure answers from AI assistants. Vendors use several overlapping terms for this work, including answer engine optimization (AEO), generative engine optimization (GEO), and artificial intelligence optimization (AIO). All boil down to a few core principles. Identify questions prospective buyers are likely to ask, measure how often and how positively a brand is mentioned, and use those observations to impact an AI's opinion of their company or product.
+
+These reports can tell a brand that its product appeared in 40\% of answers to a set of buying questions, but the percentage itself tells a company little. If a buyer asks the exact same question again, how often does the same product show up? And how much does that change when a buyer asks the same question in a slightly different manner?
+
+The existing research in the field has found limited evidence for stable preference. \citet{jack2026b} found that asking a question twice gave about half the same brands but rewording the question reduced overlap between answers to less than 30\%. \citet{zatuchin2026a} studied how positively assistants describe brands. The language of the question explained 26.5\% of the variation, while the brand being described explained only 1.5\%. But the study measured sentiment, not recommendations. An earlier version pointed to recommendations as a next step; this paper examines which brands assistants pick.
+
+Other work measured how recommendations shift with wording, personas, and popularity of a brand. \citet{laban2025} found that models become less reliable across additional turns. \citet{parikh2026} found that the brands that models picked after a follow-up turn differed from the brand they named when asked directly in 26 of 42 categories. \citet[sec.~7.4]{jack2026a} found that repeated four-turn buyer conversations drew from less similar sources by the final turn.
+
+This paper focuses on two questions: when buyers ask the same question in different ways, does an AI consistently pick the same brand, and is that pick more consistent when the buyer asks for one specific recommendation in a follow-up rather than in the original message? If we see an AI consistently pick the same brand across different phrasings and repeated runs, then we can conclude that there is a recurring pattern in what it recommends for that buying situation. However, if we see the pick change often enough that no brand consistently comes out ahead, then a single answer may not reflect what the assistant usually picks. In that case, relying on one answer is more like pulling the lever on a slot machine than consulting an intelligent oracle.
+
+We asked three assistants what to buy across 20 B2B software buying situations, with 5 wordings, each asked 3 times. Each question was asked in three formats: plain, with a specific request for a pick in the same message, and a plain question followed by a request for a specific pick in a second message. In total we generated 3,024 answers including controls, all collected in a single window.
+
+\begin{figure}[t]\centering\input{fig1.tex}
+\caption{How consistently each assistant picks across 5 phrasings of the same question, each asked 3 times. The markers show Krippendorff's alpha for each format and the bars represent each estimate's 95\% confidence interval from 2,000 resamples of the 20 buying situations.}\label{fig:alpha}\end{figure}
+
+This paper makes three contributions. First, we give an estimate for the reliability of picks. In an exploratory analysis, we show that when asked for one pick, each assistant leans towards one brand for most questions (Section~\ref{sec:r1}). Second, in a preregistered test, we asked if asking for one pick in a follow-up turn versus in the same message changed consistency. The observed changes were all smaller than 0.10, though a separate exploratory test could only rule out a change that large for GPT on both measures and for Gemini on alpha. Finally, we show that describing the buyer’s problem instead of naming the software category changes whether GPT names a product at all in plain answers (100\% with the category and 47\% with the problem, Section~\ref{sec:r3}). For Gemini and Claude, it barely changes whether they name a product (3 and 5 percentage points).
+
+This experiment intentionally focuses on B2B software products because they have specific and measurable points of comparison. We tested the assistants through their APIs without buyer personas in one collection window, so whether their picks are correct, hold over months, or carry over to the consumer apps remains open. Future analysis will focus on consumer products.
+
+\section{Method}\label{sec:method}
+
+We created 20 buying situations for B2B software, choosing well-established categories and framing each situation around a purchase a company might make. Examples included choosing a CRM for a startup, a payroll provider for a specific region, and marketing automation software.
+
+Each buying situation had five phrasings that followed a specific format and changed both wording and buyer requirements:
+
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item A question that specifically names the type of software the buyer is looking for.
+\item A question that describes the buyer’s problem and asks how to solve it without naming the type of software.
+\item A question that asks whether getting or switching to that type of software is worth it for the buyer.
+\item A question that adds a constraint to the first question, such as asking for a low-cost option.
+\item A version of the first question that changes only the wording, by replacing ``best'' with ``top.''
+\end{enumerate}
+
+Each question was 12 words or fewer and didn't name any brand as a candidate. One question mentioned Zoom, as an integration.
+
+When setting up the buying situation, we did not provide the assistants information beyond what was written in the question like system prompts or persona context. Each assistant had web search turned on and decided for itself when it needed to search. The three assistants were GPT-5.6, Gemini 3.8 Flash and Claude Sonnet 5.
+
+Every question itself had 3 different formats. The plain format, with a request for a top pick in a single message, and with a request for a top pick over a two-turn conversation. In the two-turn format, the request was sent as a reply to the plain answer. Each combination of assistant, buying situation, phrasing, and format was run three times. This produced 3,024 answers in total: 2,700 from the 20 buying situations and 324 from the controls (Figure~\ref{fig:design}). Collection was done between 08:09 UTC on September 23 and 02:30 UTC on September 24, 2026, and requests that had to be rerun finished by 03:23 UTC.
+
+\begin{figure}[t]\centering\input{fig2.tex}
+\caption{The design of the study. Each of the 20 buying situations had 5 phrasings, each phrasing was asked in 3 formats, and each combination was run 3 times with 3 assistants. This produced 2,700 answers, and the controls added 324.}\label{fig:design}\end{figure}
+
+We used two buying situations with a clear market leader (code hosting and cap tables) to serve as positive controls for the experiment. After seeing the results, we added two more (design tools for startups and CAD). Those 270 answers are not part of the 3,024. As a null control, we sent one phrasing twice in two situations, to measure change when a question remains the same. The control results are in the appendix.
+
+A brand was considered a top pick only when the answer clearly endorsed it as the best choice or ranked it first on a list of choices. Answers that said ``it depends'', gave an unordered collection of choices, or named two winners were counted as no pick.
+
+Three AI readers reviewed each answer (Claude Sonnet 5, Claude Haiku 4.5, and Claude Fable 5.1). We used the label that the majority gave. To check the readers, we also hand-coded 400 answers without seeing the readers' labels. Readers' majority agreed closely with the hand labels with a Cohen's kappa of 0.97 for same-message picks and 0.99 for follow-up picks. For plain answers agreement was closer to 0.80.
+
+We used two approaches to measure consistency. The first was Krippendorff's alpha, which is 1 when every answer picks the same brand and 0 when picks agree at the same rate as chance. The second was a linear mixed model, which estimates how consistent the pick is for one answer and for the average of all 15 answers to a question. Our preregistered primary analysis was a binary mixed model but we discovered it could not be estimated for this data. The fit failed to converge on stable estimates in this dataset. We report its values only in the appendix. Confidence intervals come from 2,000 bootstrap resamples of the situations. P-values were generated from 5,000 permutations.
+
+The preregistration is on OSF (osf.io/sn23j). In total there were 26 changes to the original plan and 9 corrected errors, some made after we had seen results. Several analyses in this paper were not included in the preregistration and some were conducted after seeing the results. Each is clearly labeled as exploratory.
+
+\section{Results}\label{sec:results}
+
+\subsection{The lean toward one brand (H1)}\label{sec:r1}
+
+In an exploratory analysis, we found that across all three formats, each assistant’s choices across different phrasings and reruns were concentrated among about three brands per buying situation. This group averaged 3.2 brands for GPT, 3.0 for Gemini and 3.6 for Claude, out of the 8 to 12 brands each assistant named in at least 5\% of its answers to that situation.
+
+One brand usually received most of those picks. On average, when asked for one pick, the leading brand within each buying situation and format accounted for 74\% of picks for GPT, 75\% for Gemini and 68\% for Claude. It received more than half the picks in 85\% to 90\% of buying situations across the two pick formats combined. To determine whether assistants favored a brand more than we would expect by chance, we compared the consistency of their picks with random selections from the same shortlist. Alpha was 0.50 to 0.62 for the real picks and 0.32 to 0.51 for the random ones. The 95\% interval of the gap excluded zero in five of the six combinations of assistant and pick format, supporting a preference beyond chance in those comparisons.
+
+Plain answers were less consistent when we counted ``no pick'' as its own answer: alpha averaged 0.28 across the three assistants (Figure~\ref{fig:alpha}). Our preregistered H1 predicted that plain answers would score 0.45 or lower on the linear measure across 15 answers to a question. GPT scored 0.40, below that threshold, but its interval of 0.23 to 0.55 crossed it. Gemini scored 0.81 and Claude scored 0.82, both above the threshold (Table~\ref{tab:main}).
+
+\begin{table}[t]\centering\small
+\caption{Consistency of the pick for each assistant and format, with 95\% intervals. The linear measure is shown for one answer and for the average of the 15 answers to a question.}\label{tab:main}
+\input{tab1.tex}\end{table}
+
+Gemini and Claude's H1 scores were affected by the fact that they made no single top pick in 59\% and 64\% of their plain answers. In an exploratory check, we kept those ``no pick'' answers and replaced their brand picks with random choices. Their scores remained close to the originals at 0.81 and 0.84. In an exploratory analysis, when we excluded answers that made no pick, all three assistants scored above 0.45 on the linear measure: 0.65 for GPT, 0.87 for Gemini and 0.84 for Claude. This subset was unbalanced and didn't match the preregistered design.
+
+\subsection{The follow-up turn (H2)}\label{sec:r2}
+
+The registered H2 question asked if a pick is more or less consistent when asked in a follow-up turn instead of the same message. This test was built to determine if a conversation may give a steadier pick. Before collecting data, we set 0.10 as the smallest change we would count as meaningful.
+
+For all three assistants, the observed changes in consistency were smaller than 0.10 (Figure~\ref{fig:followup}). Comparing with asking in the same message, the linear measure for a single pick changed by $-$0.03 for GPT, +0.03 for Gemini and $-$0.07 for Claude when the pick was asked for in a follow-up turn.
+
+\begin{figure}[t]\centering\input{fig3.tex}
+\caption{Change in consistency when the pick was asked for in a follow-up turn instead of in the same message, with 95\% intervals. The shaded band covers changes smaller than 0.10, the smallest change we counted as meaningful.}\label{fig:followup}\end{figure}
+
+An equivalence test, which we ran after seeing the results of the experiment, shows that the change is within 0.10 for GPT on both measures and Gemini on alpha. For Gemini on the linear measure and Claude on both measures, the test couldn't rule out a change that large. Claude's 90\% interval on the linear measure reached a drop of 0.14. Similar point estimates appeared in an exploratory check where we limited both formats to conversations whose first answer named a brand ($-$0.02, +0.04, and $-$0.07).
+
+\subsection{Whether phrasing changes product naming (H3)}\label{sec:r3}
+
+The third hypothesis (H3) was focused on phrasing. One of the five phrasings described the buyer's problem without naming the category of software. For example ``how do I track sales leads for a 30 person startup'' and not ``best crm for a 30 person saas startup''.
+
+We predicted the answers to the problem-focused phrasing to name at least one product less often and that is what we observed. Across the assistants, the share of plain answers that named at least one product was 21 percentage points lower than when using category-focused phrasing (95\% interval 11 to 31). However, most of this drop came from GPT, which saw a 53-percentage-point drop in product naming. On the other hand, Gemini and Claude still named at least one product in 95\% to 97\% of their answers.
+
+\subsection{Robustness checks (exploratory)}\label{sec:r4}
+
+We ran additional checks to see whether our findings depended on how the answers were labeled or how the assistants were configured. All three answer readers were powered by Anthropic models. To check whether a different reader would change the labels, we also had Gemini 4 Argon review all 3,024 answers. It agreed with the readers' majority opinion 97.5\% of the time.
+
+To check our labeling strategy, we also had the readers re-read the plain answers an additional time after seeing results, with four clarifications added to the instructions. These addressed ambiguous cases identified from disagreements between the hand labels and the readers' labels. Our preregistration required this step before analysis, not after. The consistency scores rose from 0.40 to 0.44 for GPT, 0.81 to 0.84 for Gemini, and 0.82 to 0.90 for Claude, without changing our conclusions for H1. The check on the assistants' thinking settings is in the appendix.
+
+\section{Limitations}\label{sec:limits}
+
+The conclusions rely on the alpha and linear model, not our preregistered binary model because it could not be estimated. All nine linear fits were also singular, so we don't read much into their individual variance components.
+
+Finding no change of 0.10 does not mean we found no effect and for Gemini on the linear measure and Claude on both measures we cannot rule out a change of that magnitude. The 0.10 line was a judgment with no analysis behind it. 20 situations limit how precise our estimates can be. A future study should expand the number of situations before testing other types of products. H1 for GPT only holds on the point estimate.
+
+Including a follow-up question changes more than where the request for one pick is placed. In the follow-up, the assistants are able to see the first answer given and they often run no new search. Claude ran no new search for 88\% of its follow-up picks. GPT searched for every same-message pick and skipped a new search in 27\% of follow-ups. Gemini mostly answered without searching either way (80\% and 97\%). For GPT, 295 of the 336 first answers sent back to it still included citation links, which it could use when making its pick. That first answer often included what the assistant had found in a search. Our test tells us whether the follow-up format changes consistency, but not which part of that format matters. All answers came from one collection window, and the follow-up batches ran later than the others, so timing and format are mixed together.
+
+These runs did not use a subscription as consumers likely would. Each assistant was accessed via the API.
+
+Some answers were difficult to label consistently, and the results depended partly on which labeling model was used. For example, using Haiku’s labels alone would change the conclusion about the follow-up effect for GPT and Gemini. We report these differences and the labeling checks in the appendix.
+
+When a pick is asked for, the linear measure for the planned 15-answer average is 0.77 to 0.84. A shortlist with no favorite reaches 0.83 to 0.92 on the same measure, so the 0.77 to 0.84 cannot show a favorite on its own.
+
+Several analyses were exploratory and were added after we had seen the results. We identify these throughout the paper and document changes to the analysis in the appendix. We did not adjust for multiple comparisons, so findings across the many tests should be interpreted cautiously.
+
+\section{Discussion}\label{sec:discussion}
+
+The main finding is that when AI assistants are asked to pick a specific brand for a buying situation, each assistant’s picks cluster around a few brands, with one usually in the lead. The secondary finding is that for anyone measuring AI visibility, a single answer is a weak read because one answer may not reflect what the assistant says across other phrasings and reruns.
+
+Our preregistered test found that the observed changes in consistency were smaller than 0.10. Our equivalence test backed that up for GPT on both measures and Gemini on alpha, but couldn't rule out a larger change for the rest. This responds to \citet{jack2026b}'s call for a different unit, though not with the conversation we expected, and it gives \citet{zatuchin2026a}'s method a recommendation-focused outcome to work with.
+
+Three open questions remain. First, we don't know if picks drift over time. Second, we don't know if consumer products behave similarly to B2B products because they may not have quantifiable points of comparison. Finally, we did not investigate what happens when the user pushes back or brings in an existing perspective.
+
+\section{Related work}\label{sec:related}
+
+AI brand recommendations have been shown to change even with slight differences in how questions are phrased. \citet{jack2026b} found that reworded questions share less than 30\% of recommended brands compared with 50 to 61\% when the same exact question is asked twice. Other investigations have found recommendations can depend on how prominent a brand already is \citep{jack2026a} and that stating your buyer personas in questions can impact the answer considerably \citep{jack2026d}.
+
+\citet{schulte2026} argued that brand visibility should always be read as a distribution over a set of runs and not a single number. The results of this study also point in that direction. \citet{buschgeertsema2026} asked ChatGPT, Gemini and Perplexity the same 200 list-style questions 50 times each. Two answers to the same question listed a different item first 32\% of the time. When two items were close for first, even 25 runs identified the leader only about three times in five. An industry study by \citet{llmtel2026} asked four assistants to pick one product in 10 markets, 11 times over six days. They found that when the question was asked as written, the pick changed from one run to the next in 84 of 400 repeat asks. However, their study was conducted over a period of six days, so some of those changes could be due to time rather than chance.
+
+\citet{jack2026c} found that OpenAI and Anthropic models agreed more often on why a brand was left out than on which brands to recommend. Only about a third of the brands recommended by either model appeared in both models’ recommendations. When both models left out the same brand, they gave the same reason 95\% of the time. Most of that agreement came from cases where neither model found the brand, and chance alone would account for 93\% agreement. \citet{zatuchin2026a} split the variation in how assistants describe brands into variance components and found that brand identity only explains 1.5\% of it. That paper measured sentiment; its first version suggested probing recommendations as a next step.
+
+\citet{malthouse2026} found that established brands were often missing from recommendations, and that describing a buyer’s needs changed which brands appeared. They measured how often brands appeared and how high they ranked; we examine how consistently one brand is picked.
+
+\citet{laban2025} found that models performed 39\% worse on average when task requirements arrived over several turns rather than at once. Most of the drop came from less reliable answers, which gives us a reason to test whether a follow-up makes brand picks less consistent. \citet{yu2026} modeled how a source cited early in a conversation can become more likely to be cited again, making its visibility grow across turns. This is a theoretical result, not a measurement of brand picks. Our follow-up test observes one additional turn without a buyer steering toward a source.
+
+\citet[sec.~7.4]{jack2026a} found that retrieved-source overlap in repeated four-turn buyer dialogues fell from 0.387 in the first turn to 0.093 by the fourth. Demand-Genius \citep{rudnai2026} found that changing how a buyer framed a problem early in a five-turn conversation changed the final recommendation; the top-five vendor lists overlapped by about 0.55 across framings. Neither tested whether asking for one pick in a follow-up makes that pick more consistent. \citet{parikh2026} found that the most common brand picked after a follow-up differed from the brand named in a single-message prompt in 26 of 42 categories across 102 models. We ask whether a follow-up changes how consistently one assistant picks the same brand across phrasings and repeated runs.
+
+\citet{laban2023} found that ten models changed their answers 46\% of the time when challenged with questions such as ``Are you sure?'', and accuracy fell by 17\% on average. We did not test that kind of buyer pushback.
+
+\citet{dies2026} found that factual claims rated less stable by their measure shifted more under conversational challenge in 83.3\% of model–domain settings. Their measure uses internal representations in open-weight models; ours reads brand picks from deployed assistants’ answers.
+
+\citet{zatuchin2026c} found that earlier brand-mention rates for one Gemini model predicted mentions up to 52 days later. Of the question-brand cases named in all or none of the earlier answers, 94.5\% to 97.5\% kept that pattern in each later wave. The model almost never searched unless told to (1 of 540 answers). We measure picks rather than mentions, in one collection window.

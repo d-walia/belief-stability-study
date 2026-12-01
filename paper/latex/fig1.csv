@@ -1,0 +1,10 @@
+ai,y,arm,alpha,lo,hi
+GPT-5.6,3,plain,0.398,0.283,0.494
+GPT-5.6,3,forced,0.607,0.500,0.697
+GPT-5.6,3,follow-up,0.581,0.473,0.672
+Gemini 3.8 Flash,2,plain,0.259,0.161,0.322
+Gemini 3.8 Flash,2,forced,0.607,0.500,0.690
+Gemini 3.8 Flash,2,follow-up,0.617,0.501,0.714
+Claude Sonnet 5,1,plain,0.168,0.101,0.219
+Claude Sonnet 5,1,forced,0.559,0.447,0.643
+Claude Sonnet 5,1,follow-up,0.504,0.400,0.590

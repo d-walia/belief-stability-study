@@ -1,0 +1,139 @@
+<title>Belief Stability Study Summary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, memo style; tables carry the numbers, pills carry the verdicts */
+:root{
+  --bg:#f6f7f8; --paper:#ffffff; --ink:#1c2328; --muted:#5b6670; --rule:#dde2e6;
+  --accent:#2f5d62; --accent-soft:#e3eeee;
+  --yes:#2d6a3e; --yes-bg:#e2f0e5; --no:#8a3b2e; --no-bg:#f5e4e0; --mid:#7a5a12; --mid-bg:#f4ecd6;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13181b; --paper:#1a2024; --ink:#e4e8ea; --muted:#9aa6ae; --rule:#2c353b;
+  --accent:#7fb3b8; --accent-soft:#1f3133;
+  --yes:#8fd0a0; --yes-bg:#1d3324; --no:#e9a191; --no-bg:#3a221d; --mid:#e2c27a; --mid-bg:#352c16; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13181b; --paper:#1a2024; --ink:#e4e8ea; --muted:#9aa6ae; --rule:#2c353b;
+  --accent:#7fb3b8; --accent-soft:#1f3133;
+  --yes:#8fd0a0; --yes-bg:#1d3324; --no:#e9a191; --no-bg:#3a221d; --mid:#e2c27a; --mid-bg:#352c16; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);padding-inline:16px;padding-block:32px 56px}
+main{max-width:760px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:clamp(20px,5vw,48px);display:flex;flex-direction:column;gap:30px}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:22px}
+.embargo{align-self:flex-start;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--no);background:var(--no-bg);padding:6px 9px;border-radius:3px}
+h1{font:600 clamp(26px,4.5vw,34px)/1.15 var(--display);margin:0;text-wrap:balance}
+.meta{color:var(--muted);font-size:13.5px;margin:0}
+h2{font:600 20px/1.3 var(--display);margin:0 0 10px;text-wrap:balance;color:var(--ink)}
+section{display:flex;flex-direction:column;gap:10px}
+p{margin:0;max-width:66ch}
+.lead{font-size:17px;line-height:1.55;background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 4px 4px 0}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;max-width:66ch}
+li::marker{color:var(--accent)}
+b{font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font:500 12px/1 var(--body);padding:5px 8px;border-radius:999px;white-space:nowrap}
+.yes{color:var(--yes);background:var(--yes-bg)} .no{color:var(--no);background:var(--no-bg)} .mid{color:var(--mid);background:var(--mid-bg)}
+.small{font-size:13.5px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding-top:18px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+</style>
+
+<main>
+  <header>
+    <span class="embargo">Registration public since 26 Oct 2026 · preprint forthcoming · please do not share yet</span>
+    <h1>Do AI assistants have stable brand preferences?</h1>
+    <p class="meta">Dhruv Walia · Preregistered on OSF, 23 Sep 2026 · Results from the final recompute, 6 Oct 2026, corrected after the audits on 11 and 12 Oct</p>
+  </header>
+
+  <section>
+    <h2>Bottom line</h2>
+    <p class="lead">Asked what software to buy and for one pick, each AI assistant narrows the question to about three brands and leans toward one of them more than chance would. On a plain question, Gemini's and Claude's high consistency comes from how steadily they decline to pick. When a pick is asked for, the most-picked brand takes 68 to 75% of a question's picks, and agreement across askings (alpha 0.50 to 0.62) beats what a random pick within the same shortlist gives (0.32 to 0.51). Averaged over 15 askings the brand explains 77 to 84% of the variation, but a random pick within the shortlist scores as high, so that figure cannot show a favourite. Asking for the pick in a follow-up turn, instead of directly, changed consistency by less than the 0.10 line for every assistant; a change that size is ruled out only for GPT (both measures) and Gemini (alpha), not for Claude.</p>
+  </section>
+
+  <section>
+    <h2>What was tested</h2>
+    <ul>
+      <li><b>Question.</b> When someone asks an AI assistant which software to buy, is there a stable favorite brand underneath the variation? And does a two-turn conversation recover it better than one question?</li>
+      <li><b>Assistants.</b> GPT-5.6, Gemini 3.8 Flash and Claude Sonnet 5, each with web search on.</li>
+      <li><b>Situations.</b> 20 B2B software buying situations plus controls with a known answer.</li>
+      <li><b>Three ways of asking.</b> A plain question, a question that asks for one pick, and a plain question followed by a second turn asking for the pick.</li>
+      <li><b>Repetition.</b> 5 wordings × 3 reruns per situation. With the controls and a repeated-text check, that came to 3,024 answers in the main run.</li>
+      <li><b>Reading the answers.</b> Three AI readers coded every answer, merged by majority vote. 400 answers were also coded by hand.</li>
+      <li><b>Statistics.</b> Consistency measured with a linear mixed model (generalizability theory) and Krippendorff's alpha. Intervals from 2,000 bootstrap resamples of situations.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Hypotheses</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Hypothesis</th><th>Result</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><b>H2 (primary).</b> A follow-up turn changes consistency by 0.10 or more</td><td><span class="pill yes">No change of 0.10 or more</span></td><td>Single answers. Differences of −0.07 to +0.03 for all three assistants, on both measures. Equivalence within ±0.10 is shown for GPT and pooled on both measures, and for Gemini on alpha. It is not shown for Claude, where a small drop cannot be ruled out. The result depends on two of the three AI readers agreeing; the third misreads some forced answers.</td></tr>
+        <tr><td><b>H1.</b> Asked a single question, picks are not consistent (0.45 or lower)</td><td><span class="pill mid">GPT only</span></td><td>Average of 15 askings. GPT 0.40 [0.23, 0.55], under the line. Gemini 0.81 and Claude 0.82, above it, but those two come from how steadily they decline to pick (about 60% of plain answers): random brands with the same declines score the same. Leaving the declines out, all three are above the line (0.54, 0.65, 0.51).</td></tr>
+        <tr><td><b>H3.</b> Describing the problem brings up the product category less often than naming the category</td><td><span class="pill mid">Yes, pooled (clearest for GPT)</span></td><td>Registered result: supported pooled, −0.21 [−0.31, −0.11], driven by GPT (−0.53). Gemini and Claude name the category 95–97% of the time either way. Exploratory: Gemini and Claude still name their leading brand 93% of the time; GPT often names the type of tool but no brand.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How consistent are the answers?</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Assistant</th><th>Alpha, pick asked</th><th>One answer</th><th>15 askings averaged</th></tr></thead>
+      <tbody>
+        <tr><td>GPT-5.6</td><td class="n">0.58–0.61</td><td class="n">0.43–0.46</td><td class="n">0.77–0.80</td></tr>
+        <tr><td>Gemini 3.8 Flash</td><td class="n">0.61–0.62</td><td class="n">0.49–0.52</td><td class="n">0.80–0.84</td></tr>
+        <tr><td>Claude Sonnet 5</td><td class="n">0.50–0.56</td><td class="n">0.40–0.47</td><td class="n">0.79–0.84</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Ranges span the forced-pick and follow-up arms. "One answer" and "15 askings" are the share of answer variation explained by the brand, from the linear mixed model. A shortlist with no favourite scores as high over 15 askings (0.83 to 0.92), so that column cannot show a favourite.</p>
+  </section>
+
+  <section>
+    <h2>Controls</h2>
+    <ul>
+      <li><b>Clear-leader controls pass.</b> Code hosting and design tools got the same pick every time from all three assistants.</li>
+      <li><b>A split market looks split.</b> In CAD tools, GPT and Gemini split their picks between Autodesk, SolidWorks and Onshape. Claude mostly picks Autodesk.</li>
+      <li><b>Identical text behaves like a rerun.</b> Sending the same question twice as different wordings matched plain reruns, so the wording effects are real.</li>
+      <li><b>Model tier: no sign of a difference, but not tested for one.</b> On 6 situations, the cheaper models' values all fell inside the paid models' intervals (12 of 12). With 6 situations those intervals are wide, so this is not a test that the tiers match.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where the analysis departed from the plan</h2>
+    <p>All departures are dated and logged, with a full list prepared for the paper. The ones that matter most:</p>
+    <ol>
+      <li><b>The registered primary model was reported but not used.</b> The binary mixed model fits poorly when each answer picks one brand and many brands are never picked, so it could not be estimated in any cell. Two machines confirmed this. Conclusions rest on the registered co-primary (alpha) and the registered linear model, which reach the same verdict on every hypothesis.</li>
+      <li><b>Each answer had been counted three times.</b> An audit found the three readers' copies of each answer entering the model as separate answers. Readers are now merged by majority vote and the analysis was rerun.</li>
+      <li><b>Hand labels are adjudicated by vote.</b> The registered adjudication step had been skipped. Each label is now a four-way vote of the hand label and three AI readers, which changed 11 of 400 labels.</li>
+      <li><b>Gemini ran with thinking effectively off.</b> Its fixed thinking budget was silently remapped to a low setting. Comparisons within Gemini 3.8 Flash are unaffected, but its results describe Gemini without thinking, and the tier check compares it with a 3.5 Flash that did think.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <ul>
+      <li>All answers came from one 19-hour window, so variation across days could not be measured.</li>
+      <li>The follow-up turn differs from a direct question in more than one way: it sees its own shortlist, and search use differs between the two.</li>
+      <li>Model versions carry no date stamp, so a silent model update can't be ruled out.</li>
+      <li>The follow-up-turn answers were collected after the direct-pick answers, a few hours later (apart from 42 refired answers), so the arm comparison is also a time comparison.</li>
+      <li>All three AI readers are Anthropic models, and one of them is also tested.</li>
+      <li>The situations are all B2B software, so results may not carry over to consumer or contested topics.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Next</h2>
+    <p>Paper, code, data and the deposit: https://doi.org/10.5281/zenodo.24698329 (code under MIT; queries, data and documents under CC BY 4.0).</p>
+  </section>
+
+  <footer>
+    <span>Registration: osf.io/sn23j (public since 26 Oct 2026). Code (MIT) and data (CC BY 4.0) are public at https://doi.org/10.5281/zenodo.24698329, with a SHA-256 fingerprint of every data file.</span>
+    <span>The author builds a commercial product related to this question. It is not evaluated in the study, and no situation concerns its category. No grants were received.</span>
+  </footer>
+</main>
