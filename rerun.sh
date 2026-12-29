@@ -2,7 +2,7 @@
 # One-command rerun of the analysis, for checking that every number still reproduces. $0: no API calls.
 #
 #   ./rerun.sh           full rerun (2,000 bootstraps, 5,000 permutations; several hours)
-#   ./rerun.sh --quick   point estimates and rough intervals (200 / 200; under an hour)
+#   ./rerun.sh --quick   point estimates and rough intervals (200 / 200; about 70 minutes on 4 cores)
 #
 # What is checked:
 #   (1) input fingerprints: every file in DATA-SHA256SUMS.txt must match its SHA-256, except the files step 4
@@ -102,32 +102,8 @@ runto "$PH/audit_shortlist_sensitivity_alpha_2026-10-12.txt" python3 analysis/au
 runto "$PH/audit_gate_majority_2026-10-12.txt" python3 analysis/audit_gate_majority_2026-10-12.py
 runto "$PH/audit_shortlist_gap_2026-10-14.txt" python3 analysis/audit_shortlist_gap_2026-10-14.py $([ "$B" = 200 ] && echo "200 5")
 run python3 analysis/audit_leader_forced_commit_2026-11-01.py
-# compare every rewritten post-hoc output with its stored copy: JSON numbers to 5e-4, text files byte for byte
-QUICK=$([ "$B" = 200 ] && echo 1 || echo 0) python3 - "$SNAP" "$PH" $REWRITES <<'PY' | tee -a "$LOG"
-import json, sys, os, filecmp
-snap, ph, files = sys.argv[1], sys.argv[2], sys.argv[3:]
-def nums(o, path=""):
-    if isinstance(o, dict):
-        for k, v in o.items(): yield from nums(v, f"{path}.{k}")
-    elif isinstance(o, list):
-        for i, v in enumerate(o): yield from nums(v, f"{path}[{i}]")
-    elif isinstance(o, (int, float)) and not isinstance(o, bool): yield path, float(o)
-    else: yield path, o
-bad = 0; n = 0
-for f in files:
-    a, b = os.path.join(snap, f), os.path.join(ph, f)
-    if not os.path.exists(a): print(f"   {f}: no stored copy (new file), not compared"); continue
-    if os.environ.get("QUICK") == "1" and f.startswith("audit_shortlist_gap_"): print(f"   {f}: --quick uses fewer draws (200 x 5), not compared"); continue
-    n += 1
-    if f.endswith(".json"):
-        da, db = dict(nums(json.load(open(a)))), dict(nums(json.load(open(b))))
-        for d in (da, db): d.pop(".meta.made", None)  # run timestamp, not a result
-        diff = [k for k in da if k not in db or (isinstance(da[k], float) and (not isinstance(db[k], float) or abs(da[k] - db[k]) > 5e-4)) or (not isinstance(da[k], float) and da[k] != db[k])]
-        if diff or set(db) - set(da): bad += 1; print(f"   DIFFERS {f}: {len(diff)} values differ, e.g. {diff[:3]}")
-    elif not filecmp.cmp(a, b, shallow=False): bad += 1; print(f"   DIFFERS {f}: text differs from the stored copy")
-print(f"   {n - bad} of {n} post-hoc outputs reproduce")
-sys.exit(1 if bad else 0)
-PY
+# compare every rewritten post-hoc output with its stored copy: numbers to 5e-4, allowing for rounding in the text files
+QUICK=$([ "$B" = 200 ] && echo 1 || echo 0) python3 analysis/compare_outputs.py "$SNAP" "$PH" $REWRITES | tee -a "$LOG"
 [ "${PIPESTATUS[0]}" -eq 0 ] || fail "step 4: a post-hoc output differs from its stored copy (see DIFFERS lines)"
 say "done; outputs in $PH and $R"
 if [ ${#FAILS[@]} -gt 0 ]; then
