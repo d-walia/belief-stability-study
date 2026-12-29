@@ -59,7 +59,7 @@ shasum -a 256 -c DATA-SHA256SUMS.txt
 
 ```bash
 ./rerun.sh           # full rerun, about 6 hours
-./rerun.sh --quick   # fewer resamples, under an hour
+./rerun.sh --quick   # fewer resamples, about 70 minutes on 4 cores
 ```
 
 It checks the data fingerprints, rebuilds the analysis tables and compares them byte for byte, refits all three assistants and compares the 51 stored point estimates (and, in a full run, the 36 bootstrap intervals), then reruns the post-hoc and audit scripts and compares their outputs with the stored copies. It runs locally and calls no API. The log goes to `data/rerun/rerun.log`, and the script exits nonzero if any check fails. It does not rerun the GLMM appendix tables.
